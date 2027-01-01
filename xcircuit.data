@@ -1218,8 +1218,24 @@ endgate
 % Depend ACAMP source sinusoid
 
 % XCircuitLib library objects for ASG SPICE
+/SUPPLY {
+% trivial
+begingate
+1 1.00 -24 0 24 0 2 polygon
+endgate
+} def
+
+/GROUND {
+% trivial
+begingate
+1 1.00 -24 0 24 0 2 polygon
+1 1.00 -16 -8 16 -8 2 polygon
+1 1.00 -8 -16 8 -16 2 polygon
+endgate
+} def
+
 /CAPC {
-<< /value (1.0) /units (p) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /value (1.0) /units (p) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 0 -64 0 -6 2 polygon
 1 1.00 0 64 0 6 2 polygon
 1 1.00 -32 6 32 6 2 polygon
@@ -1228,11 +1244,11 @@ endgate
 (1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 (2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark units value ( %p1 %p2 ) @index (spice:C) {/Times-Roman cf} ctmk 4 0 1.00 -208 -160 
+mark mult ( ) units value ( %p1 %p2 ) @index (spice:C) {/Times-Roman cf} ctmk 4 0 1.00 -208 -160 
 infolabel
 (sim:c %p1 %p2) {/Times-Roman cf} 2 4 0 1.00 -208 -208 infolabel
 sce
-mark (F) units {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 48 0 label
+mark mult ( ) (F) units {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 48 0 label
 0.180 0.545 0.341 scb
 mark @index (pcb:C) {/Times-Roman cf} ctmk 20 0 1.00 -208 -256 infolabel
 endgate
@@ -1241,7 +1257,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /CAPC libinst
 
 /RESTR {
-<< /value (1.0) /units (k) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /value (1.0) /units (k) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 0 64 0 36 2 polygon
 1 1.00 0 -64 0 -36 2 polygon
 1 1.00 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
@@ -1249,11 +1265,11 @@ endgate
 (1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 (2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark units value ( %p1 %p2 ) @index (spice:R) {/Times-Roman cf} ctmk 4 0 1.00 -208 -160 
+mark mult ( ) units value ( %p1 %p2 ) @index (spice:R) {/Times-Roman cf} ctmk 4 0 1.00 -208 -160 
 infolabel
 (sim:r %p1 %p2) {/Times-Roman cf} 2 4 0 1.00 -208 -208 infolabel
 sce
-mark (W) {/Symbol cf} units {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 32 0 label
+mark mult ( ) {/Times-Roman cf} (W) {/Symbol cf} units {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 32 0 label
 0.180 0.545 0.341 scb
 mark @index (pcb:R) {/Times-Roman cf} ctmk 20 0 1.00 -208 -256 infolabel
 endgate
@@ -1298,15 +1314,15 @@ endgate
 } def
 
 /VAMP {
-<< /value (5) /p_jst 20 /p_rot 0 >> begingate
+<< /value (5) /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1.00 0 0 0 source
 (+) {/Symbol cf} 2 5 p_rot 1.00 0 18 label
 (-) {/Symbol cf} 2 5 p_rot 1.00 0 -18 label
 1.000 0.000 0.000 scb
-(2) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
-(1) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(P) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(M) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark value (spice:V%i %pP %pM ) {/Times-Roman cf} ctmk 20 0 1.00 -96 -160 
+mark value ( %pP %pM ) @index (spice:V) {/Times-Roman cf} ctmk 20 0 1.00 -96 -160 
 infolabel
 sce
 mark (V) {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 48 0 label
@@ -1327,15 +1343,15 @@ endgate
 } def
 
 /IAMP {
-<< /value (1) /units (m) /p_jst 20 /p_rot 0 >> begingate
+<< /value (1) /units (m) /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1.00 0 0 0 source
 1 0.75 0 20 0 -8 2 polygon
 0.80 180 0 -20 arrowhead
 1.000 0.000 0.000 scb
-(2) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
-(1) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(P) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(M) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark units value (spice:I%i %pP %pM ) {/Times-Roman cf} ctmk 20 0 1.00 -96 -160 
+mark units value ( %pP %pM ) @index (spice:I) {/Times-Roman cf} ctmk 20 0 1.00 -96 -160 
 infolabel
 sce
 mark (A) units {hS} value {/Times-Roman cf} ctmk p_jst p_rot 1.00 48 0 label
@@ -1370,7 +1386,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /ACAMP libinst
 
 /NMOS3 {
-<< /width (3) /length (2) /model (nmos) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /width (3) /length (2) /model (nmos) /bulk (GND) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
 1 1.00 -44 -28 -44 28 2 polygon
 1 1.00 -44 0 -64 0 2 polygon
@@ -1379,12 +1395,12 @@ endgate
 (S) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 (D) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark length ( L=) width ( W=) model ( %pD %pG %pS GND ) @index (spice:M) {/Times-Roman cf} 
+mark mult ( ) length ( L=) width ( W=) model ( ) bulk ( %pD %pG %pS ) @index (spice:M) {/Times-Roman cf} 
 ctmk 4 0 1.00 -244 -139 infolabel
 mark ( %x %y) width ( ) length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 0 1.00 
 -244 -187 infolabel
 sce
-mark length (=) {Tf} (L) {hS} {CR} width (=) {Ts} (W) {/Times-Roman cf} ctmk p_jst
+mark mult ( ) length (=) {Tf} (L) {hS} {CR} width (=) {Ts} (W) {/Times-Roman cf} ctmk p_jst
 p_rot 1.00 16 0 label
 endgate
 } def
@@ -1392,7 +1408,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /NMOS3 libinst
 
 /PMOS3 {
-<< /width (3) /length (2) /model (nmos) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /width (3) /length (2) /model (nmos) /bulk (Vdd) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 -44 -28 -44 28 2 polygon
 1 1.00 -60 0 -64 0 2 polygon
 1 1.00 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
@@ -1402,12 +1418,12 @@ endgate
 (D) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 (G) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
 0.180 0.545 0.341 scb
-mark length ( L=) width ( W=) model ( %pD %pG %pS Vdd ) @index (spice:M) {/Times-Roman cf} 
+mark mult ( ) length ( L=) width ( W=) model ( ) bulk ( %pD %pG %pS ) @index (spice:M) {/Times-Roman cf} 
 ctmk 4 0 1.00 -196 -139 infolabel
 mark ( %x %y) width ( ) length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 0 1.00 
 -196 -187 infolabel
 sce
-mark length (=) {Tf} (L) {hS} {CR} width (=) {Ts} (W) {/Times-Roman cf} ctmk p_jst
+mark mult ( ) length (=) {Tf} (L) {hS} {CR} width (=) {Ts} (W) {/Times-Roman cf} ctmk p_jst
 p_rot 1.00 16 0 label
 endgate
 } def
@@ -1415,7 +1431,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /PMOS3 libinst
 
 /MSFET {
-<< /width (3) /length (2) /model (nmos) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /width (3) /length (2) /model (nmos) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
 1 1.00 -44 -28 -44 28 2 polygon
 1 1.00 -44 0 -64 0 2 polygon
@@ -1425,12 +1441,12 @@ endgate
 (D) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 (B) {/Times-Roman cf} 2 4 0 1.00 32 0 pinlabel
 0.180 0.545 0.341 scb
-mark length ( L=) width ( W=) model ( %pD %pG %pS %pB ) @index (spice:M) {/Times-Roman cf} 
+mark mult ( ) length ( L=) width ( W=) model ( %pD %pG %pS %pB ) @index (spice:M) {/Times-Roman cf} 
 ctmk 4 0 1.00 -244 -139 infolabel
 mark ( %x %y) width ( ) length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 0 1.00 
 -244 -187 infolabel
 sce
-mark length (/) width (W/L=) {/Times-Roman cf} ctmk p_jst p_rot 1.00 16 32 label
+mark mult ( ) length (/) width (W/L=) {/Times-Roman cf} ctmk p_jst p_rot 1.00 16 32 label
 1 1.00 -32 0 32 0 2 polygon
 endgate
 } def
@@ -1438,7 +1454,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /MSFET libinst
 
 /PMOS {
-<< /width (3) /length (2) /model (nmos) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+<< /width (3) /length (2) /model (nmos) /mult () /@index (?) /p_jst 20 /p_rot 0 >> begingate
 1 1.00 -44 -28 -44 28 2 polygon
 1 1.00 -60 0 -64 0 2 polygon
 1 1.00 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
@@ -1449,12 +1465,12 @@ endgate
 (G) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
 (B) {/Times-Roman cf} 2 4 0 1.00 32 0 pinlabel
 0.180 0.545 0.341 scb
-mark length ( L=) width ( W=) model ( %pD %pG %pS %pB ) @index (spice:M) {/Times-Roman cf} 
+mark mult ( ) length ( L=) width ( W=) model ( %pD %pG %pS %pB ) @index (spice:M) {/Times-Roman cf} 
 ctmk 4 0 1.00 -196 -139 infolabel
 mark ( %x %y) width ( ) length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 0 1.00 
 -196 -187 infolabel
 sce
-mark length (/) width (W/L=) {/Times-Roman cf} ctmk p_jst p_rot 1.00 16 32 label
+mark mult ( ) length (/) width (W/L=) {/Times-Roman cf} ctmk p_jst p_rot 1.00 16 32 label
 1 1.00 -32 0 32 0 2 polygon
 endgate
 } def
@@ -1462,7 +1478,7 @@ endgate
 1.00 270 << /p_jst 17 /p_rot 90 >> /PMOS libinst
 
 /NPN {
-<< /model (npn) /@index (?) >> begingate
+<< /model (npn) /mult () /@index (?) >> begingate
 1 1.00 -48 0 -64 0 2 polygon
 1 1.00 -48 48 -48 -48 2 polygon
 1 1.00 0 48 -48 22 2 polygon
@@ -1475,14 +1491,16 @@ endgate
 (B) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
 (E) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark model ( %pC %pB %pE ) @index (spice:Q) {/Times-Roman cf} ctmk 4 0 1.00 -244 -139 
+mark mult ( ) model ( %pC %pB %pE ) @index (spice:Q) {/Times-Roman cf} ctmk 4 0 1.00 -244 -139 
 infolabel
 (sim:b %pB %pE %pC) {/Times-Roman cf} 2 4 0 1.00 -244 -187 infolabel
+sce
+mark mult {/Times-Roman cf} ctmk 20 0 1.00 16 0 label
 endgate
 } def
 
 /PNP {
-<< /model (npn) /@index (?) >> begingate
+<< /model (npn) /mult () /@index (?) >> begingate
 1 1.00 -48 0 -64 0 2 polygon
 1 1.00 -48 48 -48 -48 2 polygon
 1 1.00 0 48 -48 22 2 polygon
@@ -1495,13 +1513,15 @@ endgate
 (B) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
 (E) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark model ( %pC %pB %pE ) @index (spice:Q) {/Times-Roman cf} ctmk 4 0 1.00 -244 -139 
+mark mult ( ) model ( %pC %pB %pE ) @index (spice:Q) {/Times-Roman cf} ctmk 4 0 1.00 -244 -139 
 infolabel
+sce
+mark mult {/Times-Roman cf} ctmk 20 0 1.00 16 0 label
 endgate
 } def
 
 /DIODE {
-<< /@index (?) >> begingate
+<< /model (diode) /mult () /@index (?) >> begingate
 248 1.00 -18 -16 0 16 18 -16 3 polygon
 1 1.00 0 -48 0 -16 2 polygon
 1 1.00 0 48 0 16 2 polygon
@@ -1511,8 +1531,10 @@ endgate
 (M) {/Times-Roman cf} 2 13 0 1.00 0 -48 pinlabel
 0.180 0.545 0.341 scb
 mark @index (pcb:D) {/Times-Roman cf} ctmk 20 0 1.00 -64 -144 infolabel
-mark ( %pP %pM diode) @index (spice:D) {/Times-Roman cf} ctmk 4 0 1.00 -64 -192 
+mark mult ( ) model ( %pP %pM ) @index (spice:D) {/Times-Roman cf} ctmk 4 0 1.00 -64 -192 
 infolabel
+sce
+mark mult {/Times-Roman cf} ctmk 20 0 1.00 32 0 label
 endgate
 } def
 
@@ -12812,6 +12834,98 @@ mark netname {/Times-Roman cf} ctmk 16 0 1.00 16 24 label
 endgate
 } def
 
+/generic::netvoltage {
+% nonetwork
+<</voltage (V) (xcircuit::simnet {0 0}) pop >> begingate
+1 1.00 0 0 8 8 72 8 3 polygon
+0.8 0.1 0.1 scb
+mark voltage {/Helvetica cf} ctmk 16 0 0.70 12 14 label
+endgate
+} def
+
+/generic::simvalue {
+% nonetwork
+<</@value (?) (xcircuit::simvalue {@expr }) pop /@expr (v\(out\)) >> begingate
+1 1.00 0 0 4 0.000 360.000 xcarc
+mark @expr {/Helvetica cf} ctmk 20 0 0.50 12 16 label
+0.8 0.1 0.1 scb
+mark @value {/Helvetica cf} ctmk 20 0 0.70 12 -12 label
+endgate
+} def
+
+% EndLib
+%! PostScript set of library objects for XCircuit
+%  Version: 3.2
+%  Library name is: graph
+%  Author: R. Timothy Edwards <tim@opencircuitdesign.com>
+%
+
+% The parts of a graph of simulation results.  See lib/tcl/graph.tcl.
+
+% XCircuitLib library objects
+/GRAPHAXES {
+<< /@x1 (auto) /@x2 (auto) /@y1 (auto) /@y2 (auto) /@divx (5) /@divy (5)
+/@subdivx (0) /@subdivy (0) /@logx (0) (lindex {0 1} 0) pop
+/@logy (0) (lindex {0 1} 0) pop /@unitx () /@unity () /@sweep ()
+/@rawfile () /@sim_type () /@dataset (-1)
+/@mode (Line) (lindex {Line HistoV HistoH} 0) pop
+/@rainbow (0) (lindex {0 1} 0) pop /@digital (0) (lindex {0 1} 0) pop
+/@ypos1 (0) /@ypos2 (2) /@_extra () /@_text ()
+/@_watch () (xcircuit::graphs::watch) pop
+/@action (xcircuit::editparams %h) >> begingate
+mark @_text @_watch {/Times-Roman cf} ctmk 0 0 1.00 0 0 label
+0.180 0.545 0.341 scb
+mark @_extra (_extra=) {CR} @ypos2 (ypos2=) {CR} @ypos1 (ypos1=) {CR}
+@digital (digital=) {CR} @rainbow (rainbow=) {CR} @mode (mode=) {CR}
+@dataset (dataset=) {CR} @sim_type (sim_type=) {CR} @rawfile (rawfile=) {CR}
+@sweep (sweep=) {CR} @unity (unity=) {CR} @unitx (unitx=) {CR}
+@logy (logy=) {CR} @logx (logx=) {CR} @subdivy (subdivy=) {CR}
+@subdivx (subdivx=) {CR} @divy (divy=) {CR} @divx (divx=) {CR}
+@y2 (y2=) {CR} @y1 (y1=) {CR} @x2 (x2=) {CR} @x1 (x1=) {CR} (scope:graph)
+{/Times-Roman cf} ctmk 12 0 1.00 -40 0 infolabel
+endgate
+} def
+
+/GRAPHNODE {
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [expr {@_levels != 0}])
+pop /@net (net) /@_name () /@_levels (0)
+/@action (xcircuit::graphclick %h %x %y) >> begingate
+p_color scb
+241 1.00 10 12 7 0.00 360.00 xcarc
+sce
+1 1.00 10 12 7 0.00 360.00 xcarc
+mark @_name {/Times-Roman cf} ctmk 0 0 1.00 24 0 label
+0.180 0.545 0.341 scb
+mark @net (net=) {CR} (scope:node) {/Times-Roman cf} ctmk 12 0 1.00
+0 -20 infolabel
+endgate
+} def
+
+/GRAPHXTICK {
+<< /@_text () >> begingate
+mark @_text {/Times-Roman cf} ctmk 13 0 1.00 0 0 label
+0.180 0.545 0.341 scb
+(scope:tick) {/Times-Roman cf} 2 13 0 1.00 0 -50 infolabel
+endgate
+} def
+
+/GRAPHYTICK {
+<< /@_text () >> begingate
+mark @_text {/Times-Roman cf} ctmk 7 0 1.00 0 0 label
+0.180 0.545 0.341 scb
+(scope:tick) {/Times-Roman cf} 2 7 0 1.00 -100 0 infolabel
+endgate
+} def
+
+/GRAPHBUS {
+<< /@_text () >> begingate
+mark @_text {/Times-Roman cf} ctmk 5 0 1.00 0 0 label
+0.180 0.545 0.341 scb
+(scope:tick) {/Times-Roman cf} 2 5 0 1.00 0 50 infolabel
+endgate
+} def
+
 
 % EndLib
 %! PostScript set of library objects for XCircuit
@@ -13249,6 +13363,2385 @@ endgate
 
 
 % EndLib
+set XCOps(liboverride) 1
+global PDK_ROOT
+if {[catch {set PDK_ROOT $env(PDK_ROOT)}]} {
+    set PDK_ROOT /usr/share/pdk
+}
+config search libraries .:$PDK_ROOT/ihp-sg13cmos5l/libs.tech/xcircuit:$XCIRCUIT_LIB_DIR/ihp-sg13cmos5l:$XCIRCUIT_LIB_DIR
+library make generic
+library 1 load generic
+library make ngspice
+library 2 load ngspice
+library make ihp-sg13cmos5l_analog
+library 3 load sg13cmos5l_pr
+library make ihp-sg13cmos5l_digital
+library 4 load sg13cmos5l_stdcell
+#
+# Convert a length with an optional SPICE unit suffix, such as "0.28u" or
+# "2.8e-7", to microns.  Returns 0 for anything that is not a number.
+
+proc pdk_microns {value} {
+    if {[scan $value "%g%s" number suffix] < 1} {return 0}
+    if {![info exists suffix]} {set suffix ""}
+    switch -glob -- [string tolower $suffix] {
+	u* {return $number}
+	n* {return [expr {$number * 1.0E-3}]}
+	m* {return [expr {$number * 1.0E3}]}
+	default {return [expr {$number * 1.0E6}]}
+    }
+}
+
+# Format a resistance in ohms
+
+proc pdk_format_ohms {value} {
+    if {$value >= 1.0E6} {return [format "%1.3fM" [expr {$value / 1.0E6}]]}
+    if {$value >= 1.0E3} {return [format "%1.3fk" [expr {$value / 1.0E3}]]}
+    return [format "%1.3f" $value]
+}
+
+#-----------------------------------------------
+# Procedures used with sg13cmos5l_pr library
+#-----------------------------------------------
+
+# Return the approximate value of a resistor, from the sheet resistance
+# (ohms per square) and the end resistance (ohm-microns) in the ngspice
+# models.  "bends" is the number of bends.
+
+proc get_ihp_res_value {l w bends name mult} {
+    array set rsheet {rsil 7 rppd 260 rhigh 1360}
+    array set rend {rsil 4.5 rppd 35 rhigh 80}
+    if {![string is double -strict $mult] ||
+		![string is double -strict $bends]} {return "?"}
+    set l [expr {[pdk_microns $l] * ($bends + 1)}]
+    set w [pdk_microns $w]
+    if {![info exists rsheet($name)] || ($w <= 0)} {return "?"}
+    set value [expr {($rsheet($name) * $l + 2 * $rend($name)) / $w / $mult}]
+    return [pdk_format_ohms $value]
+}
+%! PostScript set of library objects for XCircuit
+%  Version: 3.9
+%  Library name is: ngspice
+%  Author:  <tim@stravinsky>
+%
+
+% Depend ngspice::Vsource analog::source
+% Depend ngspice::ACsource analog::source generic::sinusoid
+% Depend ngspice::Vpwl analog::source
+% Depend ngspice::Switch generic::circle generic::arrowhead
+% Depend ngspice::Vpulse analog::source
+
+% XCircuitLib library objects
+/generic::arrowhead {
+% nonetwork
+begingate
+8 -28 beginpath
+3 -18 3 -15 0 0 curveto
+-3 -15 -3 -18 -8 -28 curveto
+-2 -26 2 -26 8 -28 curveto
+249 
+1.000 endpath
+endgate
+} def
+
+/analog::source {
+% hidden
+begingate
+1 1.000 0 0 32 0.000 360.000 xcarc
+1 1.000 0 32 0 64 2 polygon
+1 1.000 0 -32 0 -64 2 polygon
+endgate
+} def
+
+/ngspice::Vsource {
+<</p_yps 16 /p_xps 48 /p_rot 0 /@class (V) /@index (?) /@value (5) /p_jst 20 >> begingate
+1.000 360.000 0 0 analog::source
+(+) {/Symbol cf} 2 5 p_rot 1.000 0 14 label
+(-) {/Symbol cf} 2 5 p_rot 1.000 0 -22 label
+1.000 0.000 0.000 scb
+(v.p) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(v.m) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @value ( %pv.p %pv.m ) @index @class (spice:) {/Times-Roman cf} ctmk 20 
+360.000 1.000 -96 -160 infolabel
+0.647 0.165 0.165 scb
+mark (V) {hS} @value {/Times-Roman cf} ctmk p_jst p_rot 0.700 48 -16 label
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+endgate
+} def
+
+1.000 270.000 <</p_xps -48 /p_yps -16 /p_rot 270 >> /ngspice::Vsource libinst
+
+/generic::sinusoid {
+% hidden
+begingate
+1 0.800 0 -48 0 48 -16 0 16 0 spline
+endgate
+} def
+
+/ngspice::ACsource {
+<</p_yps1 -24 /p_xps1 48 /p_yps 32 /p_xps 48 /p_rot 0 /@index (?) /@value (5) /@offset 
+(0) /@freq (1) /@units (k) /p_jst 20 >> begingate
+1.000 0.000 0 0 analog::source
+1.000 0.000 0.000 scb
+(s.p) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(s.m) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark (\)) @units @freq ( ) @value ( ) @offset ( %ps.p %ps.m SIN\() @index 
+(spice:V) {/Times-Roman cf} ctmk 20 0.000 1.000 -336 -160 infolabel
+0.647 0.165 0.165 scb
+mark (Hz) @units {hS} @freq {CR} (offset) {ss} (V) {hS} @offset {CR} (p-p) {ss} 
+(V) {hS} @value {/Times-Roman cf} ctmk p_jst p_rot 0.750 p_xps1 p_yps1 label
+sce
+1.000 p_rot 0 0 generic::sinusoid
+0.000 0.000 1.000 scb
+mark @index (V) {/Times-RomanISO cf} ctmk 16 p_rot 0.700 p_xps p_yps label
+endgate
+} def
+
+1.000 90.000 <</p_xps -48 /p_yps -16 /p_xps1 80 /p_yps1 -40 /p_rot 270 >> /ngspice::ACsource libinst
+
+/ngspice::Vpwl {
+<</p_yps1 -16 /p_xps1 48 /@pwl (0 0 1u 5 2u 5 3u 0) /p_jst 20 /@index (?) /@class 
+(V) /p_rot 0 /p_xps 48 /p_yps 16 >> begingate
+1.000 360.000 0 0 analog::source
+(+) {/Symbol cf} 2 5 p_rot 1.000 0 14 label
+(-) {/Symbol cf} 2 5 p_rot 1.000 0 -22 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps p_yps label
+0.180 0.545 0.341 scb
+mark (\)) @pwl ( %p1 %p2 PWL\() @index @class (spice:) {/Times-Roman cf} ctmk 
+16 0.000 1.000 -304 -176 infolabel
+0.647 0.165 0.165 scb
+mark @pwl {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps1 p_yps1 label
+endgate
+} def
+
+1.000 270.000 <</p_yps1 -112 /p_rot 270 /p_xps -56 /p_yps -16 /p_xps1 56 >> /ngspice::Vpwl libinst
+
+/ngspice::Capacitor {
+<</p_yps1 16 /p_xps1 48 /p_yps -16 /p_xps 48 /@class (C) /@value (1.0) /@units 
+(p) /@index (?) /p_jst 20 /p_rot 0 >> begingate
+1 1.000 0 -64 0 -6 2 polygon
+1 1.000 0 64 0 6 2 polygon
+1 1.000 -32 6 32 6 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @units @value ( %p1 %p2 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -208 -160 infolabel
+(sim:e %p1 %p2) {/Times-Roman cf} 2 4 0.000 1.000 -208 -208 infolabel
+0.647 0.165 0.165 scb
+mark (F) @units {hS} @value {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps 
+p_yps label
+0.180 0.545 0.341 scb
+mark @index @class (pcb:) {/Times-Roman cf} ctmk 20 0.000 1.000 -208 -256 
+infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+sce
+1 1.000 -32 -6 32 -6 2 polygon
+endgate
+} def
+
+1.000 90.000 <</p_xps 56 /p_yps1 -16 /p_xps1 -56 /p_yps -32 /p_rot 270 >> /ngspice::Capacitor libinst
+
+/ngspice::Resistor {
+<</@class (R) /@value (1.0) /@units (k) /@index (?) /p_jst 20 /p_rot 0 /p_xps 
+32 /p_yps -16 /p_xps1 32 /p_yps1 16 >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @units @value ( %p1 %p2 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -208 -160 infolabel
+mark @index @class (pcb:) {/Times-Roman cf} ctmk 20 0.000 1.000 -208 -256 
+infolabel
+(sim:r %p1 %p2) {/Times-Roman cf} 2 4 0.000 1.000 -208 -208 infolabel
+0.647 0.165 0.165 scb
+mark (W) {/Symbol cf} @units {hS} @value {/Times-Roman cf} ctmk p_jst p_rot 
+0.700 p_xps p_yps label
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps1 p_yps1 label
+endgate
+} def
+
+1.000 90.000 <</p_yps1 -16 /p_xps1 -32 /p_yps -32 /p_rot 270 >> /ngspice::Resistor libinst
+
+/generic::circle {
+% trivial
+begingate
+1 1.000 16 0 6 0.000 360.000 xcarc
+1 1.000 0 0 10 0 2 polygon
+1.000 0.000 0.000 scb
+(out) {/Times-Roman cf} 2 4 -0.000 1.000 16 0 pinlabel
+(out) {/Times-Roman cf} 2 7 -0.000 1.000 0 0 pinlabel
+endgate
+} def
+
+/ngspice::Switch {
+<</@model (switch) /@class (S) /@index (?) >> begingate
+1 1.300 32 32 2 -43 2 polygon
+1 0.600 8 -24 57 49.000 90.000 xcarc
+-1.000 /sv 90.000 0 -64 generic::circle
+1.000 90.000 0 48 generic::circle
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0.000 1.000 0 48 pinlabel
+(2) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+sce
+1 1.000 32 -16 96 -16 2 polygon
+-1.000 /sv 270.000 16 -16 generic::arrowhead
+1.000 0.000 0.000 scb
+(3) {/Times-Roman cf} 2 20 0.000 1.000 96 -16 pinlabel
+(4) {/Times-Roman cf} 2 20 0.000 1.000 96 -48 pinlabel
+0.180 0.545 0.341 scb
+mark @model ( %p1 %p2 %p3 %p4 ) @index @class (spice1:) {/Times-Roman cf} ctmk 
+16 0.000 0.700 -128 -192 infolabel
+sce
+(+) {/Symbol cf} 2 17 0.000 0.700 96 -8 label
+(-) {/Symbol cf} 2 17 0.000 0.700 96 -40 label
+1 1.000 96 -48 72 -48 72 -64 3 polygon
+1 1.000 54 -64 90 -64 2 polygon
+1 1.000 62 -72 82 -72 2 polygon
+1 1.000 70 -80 74 -80 2 polygon
+0.180 0.545 0.341 scb
+mark ( sw) @model (spice@1:.model ) {/Times-Roman cf} ctmk 16 0.000 0.700 -128 
+-160 infolabel
+endgate
+} def
+
+/ngspice::Vpulse {
+<</@period (10.0u) /@pwidth (1.0u) /@t_fall (1.0u) /@t_rise (1.0u) /@t_delay 
+(0.0) /@vpulse (3.3) /@vinit (0.0) /p_jst 20 /@index (?) /@class (V) /p_rot 0 /p_xps 
+48 /p_yps 16 >> begingate
+1.000 360.000 0 0 analog::source
+1.000 0.000 0.000 scb
+(v.p) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(v.m) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark (\)) @period ( ) @pwidth ( ) @t_fall ( ) @t_rise ( ) @t_delay ( ) @vpulse 
+( ) @vinit ( PULSE\() @vpulse ( %pv.p %pv.m DC=) @index @class (spice:) 
+{/Times-Roman cf} ctmk 20 360.000 1.000 -96 -160 infolabel
+0.647 0.165 0.165 scb
+mark (V) {hS} @vpulse (\261) @vinit {/Times-Roman cf} ctmk p_jst p_rot 0.700 48 
+-16 label
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+1 1.000 -24 -12 -16 -12 -16 12 -8 12 -8 -12 0 -12 0 12 8 12 8 -12 16 -12 16 12 
+24 12 12 polygon
+mark (s) @period (T=) {0.647 0.165 0.165 scb} {/Times-Roman cf} ctmk 16 0.000 
+0.700 48 -52 label
+(+) {/Times-Roman cf} 2 21 0.000 0.600 0 22 label
+endgate
+} def
+
+
+% EndLib
+%! PostScript set of library objects for XCircuit
+%  Version: 3.10
+%  Library name is: sg13cmos5l_pr
+%
+
+% Depend sg13cmos5l_pr::PNPModel generic::arrowhead
+
+% XCircuitLib library objects
+/generic::arrowhead {
+% nonetwork
+begingate
+8 -28 beginpath
+3 -18 3 -15 0 0 curveto
+-3 -15 -3 -18 -8 -28 curveto
+-2 -26 2 -26 8 -28 curveto
+249 
+1.000 endpath
+endgate
+} def
+
+/sg13cmos5l_pr::nMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.15u) /@length (0.13u) /@fingers 
+(1) /@mult (1) /@subs (VSS) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_lv_nmos) ( ) 
+@subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_lv_nmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::nMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.15u) /@length (0.13u) /@fingers 
+(1) /@mult (1) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_lv_nmos) 
+(%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_lv_nmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::pMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.15u) /@length (0.13u) /@fingers 
+(1) /@mult (1) /@subs (VDD) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_lv_pmos) ( ) 
+@subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_lv_pmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::pMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.15u) /@length (0.13u) /@fingers 
+(1) /@mult (1) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_lv_pmos) 
+(%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_lv_pmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::hvnMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.30u) /@length (0.45u) /@fingers 
+(1) /@mult (1) /@subs (VSS) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_hv_nmos) ( ) 
+@subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_hv_nmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::hvnMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.30u) /@length (0.45u) /@fingers 
+(1) /@mult (1) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_hv_nmos) 
+(%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_hv_nmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::hvpMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.30u) /@length (0.40u) /@fingers 
+(1) /@mult (1) /@subs (VDD) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_hv_pmos) ( ) 
+@subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_hv_pmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::hvpMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.30u) /@length (0.40u) /@fingers 
+(1) /@mult (1) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @fingers ( ng=) @length ( l=) @width ( w=) (sg13_hv_pmos) 
+(%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sg13_hv_pmos) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NG=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::PNPModel {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@mult (1) /@area (1.4p) /@perim (5.4u) >> 
+begingate
+1 1.000 -48 0 -64 0 2 polygon
+1 1.000 -48 48 -48 -48 2 polygon
+1 1.000 0 48 -48 22 2 polygon
+1 1.000 0 48 0 64 2 polygon
+1 1.000 0 -48 -48 -22 2 polygon
+1 1.000 0 -48 0 -64 2 polygon
+1.000 241.557 -48 22 generic::arrowhead
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(E) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @perim ( p=) @area ( a=) (pnpMPA) ( %pC %pB %pE ) @index 
+@class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (pnpMPA) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @area (A=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 
+p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::PolyRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@model (rhigh) 
+(lindex {rhigh rppd rsil} 0) pop /@subs (VSS) /@width (0.5e-6) /@length 
+(0.96e-6) /@bends (0) /@mult (1) /@value (2.838k) 
+(get_ihp_res_value @length @width @bends @model @mult) pop >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @bends ( b=) @length ( l=) @width ( w=) @model ( ) @subs 
+( %pr1 %pr0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 
+-139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @bends ( bends=) @mult (M=) {CR} @length ( L=) @width (W=) {CR} @value 
+(R=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::TapRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@model (ptap1) (lindex {ptap1 ntap1} 0) 
+pop /@width (0.78e-6) /@length (0.78e-6) >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @length ( l=) @width ( w=) @model ( %pr1 %pr0 ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @length ( L=) @width (W=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 
+p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::MoMCapF {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@width (5e-6) /@length (5e-6) /@mmin (1) 
+/@mmax (4) /@mult (1) >> begingate
+1 1.000 0 -64 0 -6 2 polygon
+1 1.000 0 64 0 6 2 polygon
+1 1.000 -32 6 32 6 2 polygon
+1 1.000 0 -80 74 66.000 114.000 xcarc
+1.000 0.000 0.000 scb
+(c1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(c0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @mmax ( mmax=) @mmin ( mmin=) @length ( l=) @width ( w=) 
+(cap_cmomf) ( %pc1 %pc0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (cap_cmomf) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mmax (-) @mmin (met) {CR} @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::MoMCapI {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@width (5e-6) /@length (5e-6) /@mmin (1) 
+/@mmax (4) /@mult (1) /@feed (double) >> begingate
+1 1.000 0 -64 0 -6 2 polygon
+1 1.000 0 64 0 6 2 polygon
+1 1.000 -32 6 32 6 2 polygon
+1 1.000 0 -80 74 66.000 114.000 xcarc
+1.000 0.000 0.000 scb
+(c1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(c0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @feed ( feed=) @mmax ( mmax=) @mmin ( mmin=) @length ( l=) 
+@width ( w=) (cap_cmomi) ( %pc1 %pc0 ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (cap_cmomi) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @feed ( ) @mmax (-) @mmin (met) {CR} @mult (M=) {CR} @length ( L=) @width 
+(W=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::MOSCap {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@model (sg13_moscap_n) 
+(lindex {sg13_moscap_n sg13_moscap_p} 0) pop /@width (5u) /@length (5u) /@mult 
+(1) >> begingate
+1 1.000 0 -64 0 -8 2 polygon
+1 1.000 0 64 0 8 2 polygon
+1 1.000 -32 8 32 8 2 polygon
+0.800 0.800 0.800 scb
+496 1.000 -32 -8 -32 -2 32 -2 32 -8 4 polygon
+sce
+0 1.000 -32 -8 -32 -2 32 -2 32 -8 4 polygon
+1.000 0.000 0.000 scb
+(c1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(c0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @length ( l=) @width ( w=) @model ( %pc1 %pc0 ) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {/Times-Roman cf} ctmk p_jst 
+p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/sg13cmos5l_pr::AntennaDiode {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@model (dantenna) 
+(lindex {dantenna dpantenna} 0) pop /@width (0.78u) /@length (0.78u) /@mult 
+(1) >> begingate
+497 1.000 0 -24 -32 24 32 24 0 -24 4 polygon
+1 1.000 -32 -24 32 -24 2 polygon
+1 1.000 0 24 0 64 2 polygon
+1 1.000 0 -24 0 -64 2 polygon
+1.000 0.000 0.000 scb
+(P) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(N) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @width ( w=) @length ( l=) @model ( %pP %pN ) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {/Times-Roman cf} ctmk p_jst 
+p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::nMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::nMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::pMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::pMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::hvnMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::hvnMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::hvpMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::hvpMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::PNPModel libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::PolyRes libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::TapRes libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::MoMCapF libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::MoMCapI libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::MOSCap libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sg13cmos5l_pr::AntennaDiode libinst
+
+% EndLib
+%! PostScript set of library objects for XCircuit
+%  Version: 3.10
+%  Library name is: sg13cmos5l_stdcell
+%
+
+% XCircuitLib library objects
+/sg13cmos5l_stdcell::a21o {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 80 pinlabel
+(B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -192 -32 -56 -32 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 64 0 48 0 2 polygon
+1 1.000 -112 0 -176 0 -176 96 -112 96 4 polygon
+1 1.000 -192 80 -176 80 2 polygon
+1 1.000 -192 16 -176 16 2 polygon
+1 1.000 -112 48 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -192 16 pinlabel
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_a21o_) @VSS ( ) @VDD ( %pX %pA1 %pA2 %pB1 ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::a21oi {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 80 pinlabel
+(B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -192 -32 -56 -32 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 96 0 64 0 2 polygon
+1 1.000 -112 0 -176 0 -176 96 -112 96 4 polygon
+1 1.000 -192 80 -176 80 2 polygon
+1 1.000 -192 16 -176 16 2 polygon
+1 1.000 -112 48 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -192 16 pinlabel
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_a21oi_) @VSS ( ) @VDD ( %pY %pA1 %pA2 %pB1 ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::a221oi {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 90 -32 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 128 -32 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 96 pinlabel
+(B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -64 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -16 -16 label
+sce
+1 1.000 -19 16 112 270.000 334.134 xcarc
+1 1.000 -48 -96 -19 -96 2 polygon
+1 1.000 -112 -32 90 -45.000 45.000 xcarc
+1 1.000 -19 -80 112 25.866 90.000 xcarc
+1 1.000 -48 32 -19 32 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 128 -32 98 -32 2 polygon
+1 1.000 -112 16 -176 16 -176 112 -112 112 4 polygon
+1 1.000 -192 96 -176 96 2 polygon
+1 1.000 -192 32 -176 32 2 polygon
+1 1.000 -112 64 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -192 32 pinlabel
+sce
+1 1.000 -192 -96 -70 -96 2 polygon
+1.000 0.000 0.000 scb
+(B2) {/Times-Roman cf} 2 7 0.000 1.000 -192 -64 pinlabel
+(C1) {/Times-Roman cf} 2 7 0.000 1.000 -192 -96 pinlabel
+sce
+1 1.000 -112 -80 -176 -80 -176 16 -112 16 4 polygon
+1 1.000 -112 -32 48 -90.000 90.000 xcarc
+1 1.000 -192 0 -176 0 2 polygon
+1 1.000 -192 -64 -176 -64 2 polygon
+1 1.000 -64 -32 -22 -32 2 polygon
+1 1.000 -64 64 -58 64 -58 16 -36 16 4 polygon
+1 1.000 -70 -96 -70 -80 -36 -80 3 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_a221oi_) @VSS ( ) @VDD 
+( %pY %pA1 %pA2 %pB1 %pB2 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+360.000 0.700 -64 -192 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -160 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::and2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 32 -64 32 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 64 0 48 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_and2_) @VSS ( ) @VDD ( %pX %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::and3 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 32 -64 32 2 polygon
+1 1.000 -96 0 -64 0 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 64 0 48 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_and3_) @VSS ( ) @VDD ( %pX %pA %pB %pC ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::and4 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 -64 -64 -64 -64 64 0 64 4 polygon
+1 1.000 0 0 48 64 -90.000 90.000 ellipse
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 48 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 16 pinlabel
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -96 -16 pinlabel
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 -48 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 48 -64 48 2 polygon
+1 1.000 -96 16 -64 16 2 polygon
+1 1.000 -96 -16 -64 -16 2 polygon
+1 1.000 -96 -48 -64 -48 2 polygon
+1 1.000 48 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_and4_) @VSS ( ) @VDD ( %pX %pA %pB %pC %pD ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::antennanp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) >> begingate
+0 1.000 -64 -16 -64 112 64 112 64 -16 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (A) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1.000 0.000 0.000 scb
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+0.000 0.000 1.000 scb
+(antennanp) {/Times-Roman cf} 2 21 0.000 0.700 0 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 0 128 label
+0.180 0.545 0.341 scb
+mark ( sg13cmos5l_antennanp) @VSS ( ) @VDD ( %pA ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::buf {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2 4 8 16} 0) 
+pop >> begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 40 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 0 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 -32 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_buf_) @VSS ( ) @VDD ( %pX %pA ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::decap {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (4) (lindex {4 8} 0) pop 
+/@mult (1) >> begingate
+0 1.000 -64 0 -64 112 32 112 32 0 4 polygon
+1.000 0.000 0.000 scb
+0.000 0.000 1.000 scb
+(decap) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 4 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {/Times-Roman cf} ctmk 21 0.000 0.700 -16 40 label
+0.180 0.545 0.341 scb
+mark @mult ( m=) @strength ( sg13cmos5l_decap_) @VSS ( ) @VDD ( ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dfrbp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+0 1.000 -64 -64 -64 112 32 112 32 -64 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 32 0 64 0 2 polygon
+mark (Q) {ol} {/Times-Roman cf} ctmk 23 0.000 0.700 24 0 label
+1 1.000 -32 -64 -16 -48 0 -64 3 polygon
+1 1.000 -16 -64 -16 -96 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(Q_N) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 -16 -96 pinlabel
+0.000 0.000 1.000 scb
+(dfrbp) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -60 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dfrbp_) @VSS ( ) @VDD 
+( %pQ %pQ_N %pCLK %pD %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+360.000 0.700 -64 -192 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -160 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlhq {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -48 -64 112 32 112 32 -48 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+mark (G) {/Times-Roman cf} ctmk 21 0.000 0.700 -16 -32 label
+1 1.000 -16 -48 -16 -80 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -80 pinlabel
+0.000 0.000 1.000 scb
+(dlhq) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -44 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlhq_) @VSS ( ) @VDD ( %pQ %pD %pGATE ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -176 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -144 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlhr {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -80 -64 112 32 112 32 -80 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 32 0 64 0 2 polygon
+mark (Q) {ol} {/Times-Roman cf} ctmk 23 0.000 0.700 24 0 label
+mark (G) {/Times-Roman cf} ctmk 21 0.000 0.700 -16 -64 label
+1 1.000 -16 -80 -16 -112 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(Q_N) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -112 pinlabel
+0.000 0.000 1.000 scb
+(dlhr) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -76 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlhr_) @VSS ( ) @VDD 
+( %pQ %pQ_N %pD %pGATE %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+360.000 0.700 -64 -208 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -176 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlhrq {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -48 -64 112 32 112 32 -48 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+mark (G) {/Times-Roman cf} ctmk 21 0.000 0.700 -16 -32 label
+1 1.000 -16 -48 -16 -80 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -80 pinlabel
+0.000 0.000 1.000 scb
+(dlhrq) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -44 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlhrq_) @VSS ( ) @VDD ( %pQ %pD %pGATE %pRESET_B ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -176 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -144 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dllr {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -80 -64 112 32 112 32 -80 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 32 0 64 0 2 polygon
+mark (Q) {ol} {/Times-Roman cf} ctmk 23 0.000 0.700 24 0 label
+mark (G) {ol} {/Times-Roman cf} ctmk 21 0.000 0.700 -16 -64 label
+1 1.000 -16 -80 -16 -112 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(Q_N) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(GATE_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -112 pinlabel
+0.000 0.000 1.000 scb
+(dllr) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -76 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dllr_) @VSS ( ) @VDD 
+( %pQ %pQ_N %pD %pGATE_N %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 
+16 360.000 0.700 -64 -208 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -176 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dllrq {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -48 -64 112 32 112 32 -48 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+mark (G) {ol} {/Times-Roman cf} ctmk 21 0.000 0.700 -16 -32 label
+1 1.000 -16 -48 -16 -80 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(GATE_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -80 pinlabel
+0.000 0.000 1.000 scb
+(dllrq) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -44 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dllrq_) @VSS ( ) @VDD 
+( %pQ %pD %pGATE_N %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+360.000 0.700 -64 -176 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -144 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlygate4sd1 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 40 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 0 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 -32 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlygate4sd1_) @VSS ( ) @VDD ( %pX %pA ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlygate4sd2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 40 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 0 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 -32 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlygate4sd2_) @VSS ( ) @VDD ( %pX %pA ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dlygate4sd3 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 40 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 0 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 -32 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dlygate4sd3_) @VSS ( ) @VDD ( %pX %pA ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::ebufn {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (2) (lindex {2 4 8} 0) pop >> 
+begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 40 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(Z) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 0 -32 label
+sce
+1 1.000 0 40 0 64 2 polygon
+1.000 0.000 0.000 scb
+(TE_B) {/Times-Roman cf} 2 17 0.000 1.000 0 64 pinlabel
+sce
+1 1.000 0 32 8 0.000 360.000 xcarc
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_ebufn_) @VSS ( ) @VDD ( %pZ %pA %pTE_B ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::einvn {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (2) (lindex {2 4 8} 0) pop >> 
+begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 56 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(Z) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 24 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 0 -32 label
+sce
+1 1.000 0 40 0 64 2 polygon
+1.000 0.000 0.000 scb
+(TE_B) {/Times-Roman cf} 2 17 0.000 1.000 0 64 pinlabel
+sce
+1 1.000 0 32 8 0.000 360.000 xcarc
+1 1.000 48 0 8 0.000 360.000 xcarc
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_einvn_) @VSS ( ) @VDD ( %pZ %pA %pTE_B ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::inv {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2 4 8 16} 0) 
+pop >> begingate
+0 1.000 -32 -40 -32 40 40 0 3 polygon
+1 1.000 48 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 -64 0 2 polygon
+1 1.000 56 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 0 24 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 8 -24 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_inv_) @VSS ( ) @VDD ( %pY %pA ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::lgcp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -32 -64 112 64 112 64 -32 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (G) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 64 64 96 64 2 polygon
+mark (GCLK) {/Times-Roman cf} ctmk 23 0.000 0.700 56 64 label
+1 1.000 -16 -32 0 -16 16 -32 3 polygon
+1 1.000 0 -32 0 -64 2 polygon
+1.000 0.000 0.000 scb
+(GATE) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(GCLK) {/Times-Roman cf} 2 4 0.000 1.000 96 64 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.000 0.000 1.000 scb
+(lgcp) {/Times-Roman cf} 2 21 0.000 0.700 0 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 0 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 72 -28 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_lgcp_) @VSS ( ) @VDD ( %pGCLK %pCLK %pGATE ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -160 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -128 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::mux2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 16 -32 16 2 polygon
+1 1.000 64 -16 96 -16 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 96 -16 pinlabel
+(A0) {/Times-Roman cf} 2 7 0.000 1.000 -32 16 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 16 -24 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 24 -80 label
+sce
+1 1.000 32 32 32 64 2 polygon
+1.000 0.000 0.000 scb
+(S) {/Times-Roman cf} 2 17 0.000 1.000 32 64 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -32 -48 pinlabel
+sce
+1 1.000 -32 -48 0 -48 2 polygon
+1 1.000 0 48 64 16 64 -48 0 -80 0 48 5 polygon
+(0) {/Times-Roman cf} 2 20 0.000 0.700 8 16 label
+(1) {/Times-Roman cf} 2 20 0.000 0.700 8 -48 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_mux2_) @VSS ( ) @VDD ( %pX %pA0 %pA1 %pS ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::mux4 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 0 96 -32 96 2 polygon
+1 1.000 80 32 96 32 2 polygon
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 96 32 pinlabel
+(A0) {/Times-Roman cf} 2 7 0.000 1.000 -32 96 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 21 0.000 0.600 40 32 label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 24 -80 label
+sce
+1 1.000 32 110 32 128 2 polygon
+1.000 0.000 0.000 scb
+(S0) {/Times-Roman cf} 2 17 0.000 1.000 32 128 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -32 48 pinlabel
+sce
+1 1.000 -32 -48 0 -48 2 polygon
+1 1.000 0 128 80 80 80 -32 0 -80 0 128 5 polygon
+1 1.000 -32 48 0 48 2 polygon
+1 1.000 -32 0 0 0 2 polygon
+1 1.000 64 90 64 128 2 polygon
+1.000 0.000 0.000 scb
+(S1) {/Times-Roman cf} 2 16 0.000 1.000 64 128 pinlabel
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -32 0 pinlabel
+(A3) {/Times-Roman cf} 2 7 0.000 1.000 -32 -48 pinlabel
+sce
+(0) {/Times-Roman cf} 2 29 0.000 0.700 32 80 label
+(1) {/Times-Roman cf} 2 29 0.000 0.700 64 80 label
+(0) {/Times-Roman cf} 2 20 0.000 0.700 8 96 label
+(1) {/Times-Roman cf} 2 20 0.000 0.700 8 56 label
+(2) {/Times-Roman cf} 2 20 0.000 0.700 8 0 label
+(3) {/Times-Roman cf} 2 20 0.000 0.700 8 -40 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_mux4_) @VSS ( ) @VDD 
+( %pX %pA0 %pA1 %pA2 %pA3 %pS0 %pS1 ) @index (spice:X) {/Times-Roman cf} ctmk 
+16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nand2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 56 0 8 0.000 360.000 xcarc
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+sce
+1 1.000 -64 -48 -64 48 2 polygon
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+0.180 0.545 0.341 scb
+sce
+1 1.000 -96 32 -64 32 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 96 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nand2_) @VSS ( ) @VDD ( %pY %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nand2b {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 56 0 8 0.000 360.000 xcarc
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A_N) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+sce
+1 1.000 -64 -48 -64 48 2 polygon
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+0.180 0.545 0.341 scb
+sce
+1 1.000 -96 32 -80 32 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 96 0 64 0 2 polygon
+1 1.000 -72 32 8 0.000 360.000 xcarc
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nand2b_) @VSS ( ) @VDD ( %pY %pA_N %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nand3 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 56 0 8 0.000 360.000 xcarc
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 32 -64 32 2 polygon
+1 1.000 -96 0 -64 0 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 96 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nand3_) @VSS ( ) @VDD ( %pY %pA %pB %pC ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nand3b {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 0 -48 -64 -48 -64 48 0 48 4 polygon
+1 1.000 56 0 8 0.000 360.000 xcarc
+1 1.000 0 0 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A_N) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 32 -80 32 2 polygon
+1 1.000 -96 0 -64 0 2 polygon
+1 1.000 -96 -32 -64 -32 2 polygon
+1 1.000 96 0 64 0 2 polygon
+1 1.000 -72 32 8 0.000 360.000 xcarc
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nand3b_) @VSS ( ) @VDD ( %pY %pA_N %pB %pC ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nand4 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 0 -64 -64 -64 -64 64 0 64 4 polygon
+1 1.000 56 0 8 0.000 360.000 xcarc
+1 1.000 0 0 48 64 -90.000 90.000 ellipse
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -96 48 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 16 pinlabel
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -96 -16 pinlabel
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 -48 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -96 48 -64 48 2 polygon
+1 1.000 -96 16 -64 16 2 polygon
+1 1.000 -96 -16 -64 -16 2 polygon
+1 1.000 -96 -48 -64 -48 2 polygon
+1 1.000 64 0 96 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nand4_) @VSS ( ) @VDD ( %pY %pA %pB %pC %pD ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nor2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 96 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nor2_) @VSS ( ) @VDD ( %pY %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nor2b {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -80 32 pinlabel
+(B_N) {/Times-Roman cf} 2 7 0.000 1.000 -80 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -80 32 -56 32 2 polygon
+1 1.000 -80 -32 -72 -32 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 96 0 64 0 2 polygon
+1 1.000 -64 -32 8 0.000 360.000 xcarc
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nor2b_) @VSS ( ) @VDD ( %pY %pA %pB_N ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nor3 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -32 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -36.870 36.870 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+1 1.000 -48 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+sce
+1 1.000 96 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nor3_) @VSS ( ) @VDD ( %pY %pA %pB %pC ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::nor4 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 48 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 16 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -32 16 label
+sce
+1 1.000 -64 48 -58 48 2 polygon
+1 1.000 -64 -16 -48 -16 2 polygon
+1 1.000 -48 16 -64 16 2 polygon
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -64 -16 pinlabel
+sce
+1 1.000 32 32 0 56 -40 56 48 0 spline
+1 1.000 32 -32 0 -56 -40 -56 48 0 spline
+1 1.000 -40 32 -40 -24 -64 -56 -64 56 spline
+1 1.000 -64 56 -40 56 2 polygon
+1 1.000 -64 -56 -40 -56 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -64 -48 pinlabel
+sce
+1 1.000 -64 -48 -60 -48 2 polygon
+1 1.000 96 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_nor4_) @VSS ( ) @VDD ( %pY %pA %pB %pC %pD ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::o21ai {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 56 -32 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 80 -32 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 48 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -64 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 -16 label
+sce
+1 1.000 -147 64 96 270.000 330.000 xcarc
+1 1.000 -176 -32 -147 -32 2 polygon
+1 1.000 -240 16 80 -37.000 37.000 xcarc
+1 1.000 -147 -32 96 30.000 90.000 xcarc
+1 1.000 -176 64 -147 64 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 80 -32 64 -32 2 polygon
+1 1.000 0 -80 -64 -80 -64 16 0 16 4 polygon
+1 1.000 -192 48 -168 48 2 polygon
+1 1.000 -192 -16 -168 -16 2 polygon
+1 1.000 0 -32 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -192 -16 pinlabel
+(B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 -64 pinlabel
+sce
+1 1.000 -192 -64 -64 -64 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_o21ai_) @VSS ( ) @VDD ( %pY %pA1 %pA2 %pB1 ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -160 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -128 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::or2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+1 1.000 48 0 64 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_or2_) @VSS ( ) @VDD ( %pX %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::or3 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+1 1.000 48 0 64 0 2 polygon
+1 1.000 -48 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_or3_) @VSS ( ) @VDD ( %pX %pA %pB %pC ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::or4 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 48 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 16 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -32 16 label
+sce
+1 1.000 -64 48 -58 48 2 polygon
+1 1.000 -64 -16 -48 -16 2 polygon
+1 1.000 -48 16 -64 16 2 polygon
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 7 0.000 1.000 -64 -16 pinlabel
+sce
+1 1.000 32 32 0 56 -40 56 48 0 spline
+1 1.000 32 -32 0 -56 -40 -56 48 0 spline
+1 1.000 -40 32 -40 -24 -64 -56 -64 56 spline
+1 1.000 -64 56 -40 56 2 polygon
+1 1.000 -64 -56 -40 -56 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -64 -48 pinlabel
+sce
+1 1.000 -64 -48 -60 -48 2 polygon
+1 1.000 64 0 48 0 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_or4_) @VSS ( ) @VDD ( %pX %pA %pB %pC %pD ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::sdfbbp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -128 -64 112 32 112 32 -128 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (SCE) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 -64 0 -96 0 2 polygon
+mark (SCD) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 0 label
+1 1.000 -64 -32 -96 -32 2 polygon
+mark (S) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 -32 label
+1 1.000 -64 -64 -96 -64 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 -64 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 32 0 64 0 2 polygon
+mark (Q) {ol} {/Times-Roman cf} ctmk 23 0.000 0.700 24 0 label
+1 1.000 -32 -128 -16 -112 0 -128 3 polygon
+1 1.000 -16 -128 -16 -160 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(SCE) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(SCD) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(SET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -64 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(Q_N) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 -16 -160 pinlabel
+0.000 0.000 1.000 scb
+(sdfbbp) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -124 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_sdfbbp_) @VSS ( ) @VDD 
+( %pQ %pQ_N %pCLK %pD %pRESET_B %pSCD %pSCE %pSET_B ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -256 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -224 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::sighold {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) >> begingate
+0 1.000 -64 -16 -64 112 64 112 64 -16 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (SH) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1.000 0.000 0.000 scb
+(SH) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+0.000 0.000 1.000 scb
+(sighold) {/Times-Roman cf} 2 21 0.000 0.700 0 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 0 128 label
+0.180 0.545 0.341 scb
+mark ( sg13cmos5l_sighold) @VSS ( ) @VDD ( %pSH ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::slgcp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+0 1.000 -64 -32 -64 112 96 112 96 -32 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (G) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (SCE) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 96 64 128 64 2 polygon
+mark (GCLK) {/Times-Roman cf} ctmk 23 0.000 0.700 88 64 label
+1 1.000 0 -32 16 -16 32 -32 3 polygon
+1 1.000 16 -32 16 -64 2 polygon
+1.000 0.000 0.000 scb
+(GATE) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(SCE) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(GCLK) {/Times-Roman cf} 2 4 0.000 1.000 128 64 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 16 -64 pinlabel
+0.000 0.000 1.000 scb
+(slgcp) {/Times-Roman cf} 2 21 0.000 0.700 16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 104 -28 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_slgcp_) @VSS ( ) @VDD 
+( %pGCLK %pCLK %pGATE %pSCE ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+360.000 0.700 -64 -160 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -128 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::tiehi {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) >> begingate
+0 1.000 -64 -16 -64 112 32 112 32 -16 4 polygon
+1 1.000 32 64 64 64 2 polygon
+mark (L_HI) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1.000 0.000 0.000 scb
+(L_HI) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+0.000 0.000 1.000 scb
+(tiehi) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.180 0.545 0.341 scb
+mark ( sg13cmos5l_tiehi) @VSS ( ) @VDD ( %pL_HI ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::tielo {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) >> begingate
+0 1.000 -64 -16 -64 112 32 112 32 -16 4 polygon
+1 1.000 32 64 64 64 2 polygon
+mark (L_LO) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1.000 0.000 0.000 scb
+(L_LO) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+0.000 0.000 1.000 scb
+(tielo) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.180 0.545 0.341 scb
+mark ( sg13cmos5l_tielo) @VSS ( ) @VDD ( %pL_LO ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -144 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -112 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::xnor2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -24 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -24 16 label
+sce
+1 1.000 72 0 8 0.000 360.000 xcarc
+1 1.000 -19 -48 96 30.000 90.000 xcarc
+1 1.000 -19 48 96 270.000 330.000 xcarc
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -112 0 80 -37.000 37.000 xcarc
+1 1.000 -48 48 -19 48 2 polygon
+1 1.000 -48 -48 -19 -48 2 polygon
+1 1.000 96 0 80 0 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_xnor2_) @VSS ( ) @VDD ( %pY %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::xor2 {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1.000 0.000 0.000 scb
+(X) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -24 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -24 16 label
+sce
+1 1.000 -19 -48 96 30.000 90.000 xcarc
+1 1.000 -19 48 96 270.000 330.000 xcarc
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -112 0 80 -37.000 37.000 xcarc
+1 1.000 -48 48 -19 48 2 polygon
+1 1.000 -48 -48 -19 -48 2 polygon
+1 1.000 96 0 64 0 2 polygon
+1 1.000 -64 32 -56 32 2 polygon
+1 1.000 -64 -32 -56 -32 2 polygon
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_xor2_) @VSS ( ) @VDD ( %pX %pA %pB ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::a22oi {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1} 0) pop >> 
+begingate
+1 1.000 56 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 80 pinlabel
+(B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 -16 pinlabel
+0.180 0.545 0.341 scb
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -32 
+label
+0.000 0.000 1.000 scb
+mark @index (U) {/Times-RomanISO cf} ctmk 28 0.000 0.700 -40 16 label
+sce
+1 1.000 -35 48 96 270.000 330.000 xcarc
+1 1.000 -64 -48 -35 -48 2 polygon
+1 1.000 -128 0 80 -37.000 37.000 xcarc
+1 1.000 -35 -48 96 30.000 90.000 xcarc
+1 1.000 -64 48 -35 48 2 polygon
+0.180 0.545 0.341 scb
+sce
+1 1.000 96 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(A2) {/Times-Roman cf} 2 7 0.000 1.000 -192 16 pinlabel
+sce
+1 1.000 -112 0 -176 0 -176 96 -112 96 4 polygon
+1 1.000 -192 80 -176 80 2 polygon
+1 1.000 -192 16 -176 16 2 polygon
+1 1.000 -112 48 48 -90.000 90.000 xcarc
+1 1.000 -112 -96 -176 -96 -176 0 -112 0 4 polygon
+1 1.000 -192 -16 -176 -16 2 polygon
+1 1.000 -192 -80 -176 -80 2 polygon
+1 1.000 -112 -48 48 -90.000 90.000 xcarc
+1.000 0.000 0.000 scb
+(B2) {/Times-Roman cf} 2 7 0.000 1.000 -192 -80 pinlabel
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_a22oi_) @VSS ( ) @VDD ( %pY %pA1 %pA2 %pB1 %pB2 ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -176 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -144 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::sdfrbpq {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+0 1.000 -64 -96 -64 112 64 112 64 -96 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (SCE) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 -64 0 -96 0 2 polygon
+mark (SCD) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 0 label
+1 1.000 -64 -32 -96 -32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 -32 label
+1 1.000 64 64 96 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 56 64 label
+1 1.000 -16 -96 0 -80 16 -96 3 polygon
+1 1.000 0 -96 0 -128 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(SCE) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(SCD) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 96 64 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 0 -128 pinlabel
+0.000 0.000 1.000 scb
+(sdfrbpq) {/Times-Roman cf} 2 21 0.000 0.700 0 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 0 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 72 -92 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_sdfrbpq_) @VSS ( ) @VDD 
+( %pQ %pCLK %pD %pRESET_B %pSCD %pSCE ) @index (spice:X) {/Times-Roman cf} 
+ctmk 16 360.000 0.700 -64 -224 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -192 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::sdfrbp {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+0 1.000 -64 -96 -64 112 32 112 32 -96 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (SCE) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 -64 0 -96 0 2 polygon
+mark (SCD) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 0 label
+1 1.000 -64 -32 -96 -32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 -32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 32 0 64 0 2 polygon
+mark (Q) {ol} {/Times-Roman cf} ctmk 23 0.000 0.700 24 0 label
+1 1.000 -32 -96 -16 -80 0 -96 3 polygon
+1 1.000 -16 -96 -16 -128 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(SCE) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(SCD) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(Q_N) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 -16 -128 pinlabel
+0.000 0.000 1.000 scb
+(sdfrbp) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -92 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_sdfrbp_) @VSS ( ) @VDD 
+( %pQ %pQ_N %pCLK %pD %pRESET_B %pSCD %pSCE ) @index (spice:X) 
+{/Times-Roman cf} ctmk 16 360.000 0.700 -64 -224 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -192 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::dfrbpq {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2} 0) pop >> 
+begingate
+0 1.000 -64 -32 -64 112 32 112 32 -32 4 polygon
+1 1.000 -64 64 -96 64 2 polygon
+mark (D) {/Times-Roman cf} ctmk 20 0.000 0.700 -56 64 label
+1 1.000 -64 32 -96 32 2 polygon
+mark (R) {ol} {/Times-Roman cf} ctmk 20 0.000 0.700 -56 32 label
+1 1.000 32 64 64 64 2 polygon
+mark (Q) {/Times-Roman cf} ctmk 23 0.000 0.700 24 64 label
+1 1.000 -32 -32 -16 -16 0 -32 3 polygon
+1 1.000 -16 -32 -16 -64 2 polygon
+1.000 0.000 0.000 scb
+(D) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
+(RESET_B) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
+(Q) {/Times-Roman cf} 2 4 0.000 1.000 64 64 pinlabel
+(CLK) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
+0.000 0.000 1.000 scb
+(dfrbpq) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 -28 label
+0.180 0.545 0.341 scb
+mark @strength ( sg13cmos5l_dfrbpq_) @VSS ( ) @VDD ( %pQ %pCLK %pD %pRESET_B ) 
+@index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -160 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -128 infolabel
+sce
+endgate
+} def
+
+/sg13cmos5l_stdcell::fill {
+<</@VDD (VDD) /@VSS (VSS) /@index (?) /@strength (1) (lindex {1 2 4 8} 0) pop 
+/@mult (1) >> begingate
+0 1.000 -64 0 -64 112 32 112 32 0 4 polygon
+1.000 0.000 0.000 scb
+0.000 0.000 1.000 scb
+(fill) {/Times-Roman cf} 2 21 0.000 0.700 -16 96 label
+mark @index (U) {/Times-RomanISO cf} ctmk 17 0.000 0.700 -16 128 label
+0.647 0.165 0.165 scb
+mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 40 4 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {/Times-Roman cf} ctmk 21 0.000 0.700 -16 40 label
+0.180 0.545 0.341 scb
+mark @mult ( m=) @strength ( sg13cmos5l_fill_) @VSS ( ) @VDD ( ) @index 
+(spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 infolabel
+
+(spice@1:%F$PDK_ROOT/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice)
+{/Times-Roman cf} 2 16 0.000 0.700 -64 -96 infolabel
+sce
+endgate
+} def
+
+% EndLib
 %%BeginResource: encoding ISOLatin2Encoding
 /ISOLatin2Encoding [
 /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
@@ -13336,22 +15829,18 @@ endgate
 
 % Depend VDIFF source
 % Depend IDIFF source arrowhead
-% Depend STAIRS VDIFF
-% Depend NFET7F NFET7T
-% Depend PFET7F PFET7T
+% Depend STAIRS source
 % Depend NPN1 arrowhead
+% Depend NPN2 arrowhead
 % Depend PNP1 arrowhead
+% Depend PNP2 arrowhead
 % Depend ARROW1 arrowhead
 % Depend ARROW2 arrowhead
 % Depend MMETER arrowhead
-% Depend ISCOPE MMETER
+% Depend ISCOPE arrowhead
 % Depend GINST1 arrowhead
 % Depend SW2 arrowhead
 % Depend SW4 arrowhead
-% Depend NFET5 NFET7T
-% Depend PFET5 PFET7T
-% Depend PFET6 PFET7F
-% Depend PULSE SWITCH
 
 % XCircuitLib library objects
 /source {
@@ -13363,10 +15852,36 @@ endgate
 } def
 
 /VDIFF {
-begingate
+<< /@internal_resistance (50) /@shape_of_waveform (DC) (lindex {DC Pulse Sine} 0) pop /@value (0)
+/@initial_voltage (0) /@pulsed_voltage (5) /@delay_time (600u)
+/@rise_time (300u) /@fall_time (300u) /@pulse_width (600u) /@period (2m)
+/@reset_delay (0) /@offset_voltage (2.5) /@amplitude (1) /@frequency (1k)
+/@phase (0) /@delay (0) /@reset_voltage_on_pin_capacitor_plus (default)
+/@pin_capacitance_plus (default)
+/@reset_voltage_on_pin_capacitor_minus (default)
+/@pin_capacitance_minus (default) >> begingate
 1.00 0 0 0 source
 (+) {/Symbol cf} 2 5 0 1.00 0 18 label
 (-) {/Symbol cf} 2 5 0 1.00 0 -18 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @pin_capacitance_minus (Pin Capacitance -=) {CR}
+@reset_voltage_on_pin_capacitor_minus (Reset Voltage on Pin Capacitor -=) {CR}
+@pin_capacitance_plus (Pin Capacitance +=) {CR}
+@reset_voltage_on_pin_capacitor_plus (Reset Voltage on Pin Capacitor +=) {CR}
+@delay (Delay=) {CR} @phase (Phase=) {CR} @frequency (Frequency=) {CR}
+@amplitude (Amplitude=) {CR} @offset_voltage (Offset Voltage=) {CR}
+@reset_delay (Reset delay=) {CR} @period (Period=) {CR} @pulse_width
+(Pulse Width=) {CR} @fall_time (Fall Time=) {CR} @rise_time (Rise Time=) {CR}
+@delay_time (Delay Time=) {CR} @pulsed_voltage (Pulsed Voltage=) {CR}
+@initial_voltage (Initial Voltage=) {CR} @shape_of_waveform
+(Shape of Waveform=) {CR} @internal_resistance (Internal Resistance=) {CR}
+@value (DC Voltage=) {CR} (chipmunk:VDIFF 1=%p1 2=%p2) {/Times-Roman cf} ctmk
+12 0 1.00 -244 -166 infolabel
+0.647 0.165 0.165 scb
+mark (V) @value ( ) @shape_of_waveform {/Times-Roman cf} ctmk 20 0 0.70 40 0 label
 endgate
 } def
 
@@ -13381,21 +15896,73 @@ endgate
 } def
 
 /IDIFF {
-begingate
+<< /@crowbar_voltage (100m) /@shape_of_waveform (DC) (lindex {DC Pulse Sine} 0) pop /@value (1n)
+/@initial_current (0) /@pulsed_current (100n) /@delay_time (600u)
+/@rise_time (300u) /@fall_time (300u) /@pulse_width (600u) /@period (2m)
+/@reset_delay (0) /@offset_current (5n) /@amplitude (1n) /@frequency (1k)
+/@phase (0) /@delay (0) /@reset_voltage_on_pin_capacitor_plus (default)
+/@pin_capacitance_plus (default)
+/@reset_voltage_on_pin_capacitor_minus (default)
+/@pin_capacitance_minus (default) >> begingate
 1 0.75 0 20 0 -8 2 polygon
 1.00 0 0 0 source
 0.80 180 0 -20 arrowhead
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @pin_capacitance_minus (Pin Capacitance -=) {CR}
+@reset_voltage_on_pin_capacitor_minus (Reset Voltage on Pin Capacitor -=) {CR}
+@pin_capacitance_plus (Pin Capacitance +=) {CR}
+@reset_voltage_on_pin_capacitor_plus (Reset Voltage on Pin Capacitor +=) {CR}
+@delay (Delay=) {CR} @phase (Phase=) {CR} @frequency (Frequency=) {CR}
+@amplitude (Amplitude=) {CR} @offset_current (Offset Current=) {CR}
+@reset_delay (Reset delay=) {CR} @period (Period=) {CR} @pulse_width
+(Pulse Width=) {CR} @fall_time (Fall Time=) {CR} @rise_time (Rise Time=) {CR}
+@delay_time (Delay Time=) {CR} @pulsed_current (Pulsed Current=) {CR}
+@initial_current (Initial Current=) {CR} @shape_of_waveform
+(Shape of waveform=) {CR} @crowbar_voltage (Crowbar Voltage=) {CR} @value
+(DC Current=) {CR} (chipmunk:IDIFF 1=%p1 2=%p2) {/Times-Roman cf} ctmk 12 0
+1.00 -244 -166 infolabel
+0.647 0.165 0.165 scb
+mark (A) @value ( ) @shape_of_waveform {/Times-Roman cf} ctmk 20 0 0.70 40 0 label
 endgate
 } def
 
 /STAIRS {
-begingate
-1.00 0 0 0 VDIFF
+<< /@internal_resistance (50) /@type_of_source (Stairstep)
+/@starting_voltage (0) /@ending_voltage (5) /@number_of_steps (5)
+/@time_per_step (600u) /@rise_fall_time (300u) /@initial_delay (default)
+/@reset_voltage_on_pin_capacitor_plus (default)
+/@pin_capacitance_plus (default)
+/@reset_voltage_on_pin_capacitor_minus (default)
+/@pin_capacitance_minus (default) >> begingate
+1.00 0 0 0 source
+(+) {/Symbol cf} 2 5 0 1.00 0 18 label
+(-) {/Symbol cf} 2 5 0 1.00 0 -18 label
 (S) {/Helvetica-Bold cf} 2 21 0 0.50 0 0 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @pin_capacitance_minus (Pin Capacitance -=) {CR}
+@reset_voltage_on_pin_capacitor_minus (Reset Voltage on Pin Capacitor -=) {CR}
+@pin_capacitance_plus (Pin Capacitance +=) {CR}
+@reset_voltage_on_pin_capacitor_plus (Reset Voltage on Pin Capacitor +=) {CR}
+@initial_delay (Initial delay=) {CR} @rise_fall_time (Rise/Fall time=) {CR}
+@time_per_step (Time per step=) {CR} @number_of_steps (Number of Steps=) {CR}
+@ending_voltage (Ending Voltage=) {CR} @starting_voltage (Starting Voltage=)
+{CR} @type_of_source (Type of source=) {CR} @internal_resistance
+(Internal Resistance=) {CR} (chipmunk:STAIRS 1=%p1 2=%p2) {/Times-Roman cf}
+ctmk 12 0 1.00 -244 -166 infolabel
 endgate
 } def
 
 /NFET7T {
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@drain_voltage_on_reset (default) /@source_voltage_on_reset (default)
+/@width (6) /@length (4) /@source_area (default) /@drain_area (default)
+/@na_offset (default) /@mu_offset (default) /@qss_offset (default) >>
 begingate
 1 1.00 -36 -28 -36 28 2 polygon
 1 1.00 -36 0 -64 0 2 polygon
@@ -13408,10 +15975,24 @@ begingate
 (spice:M%i %pD %pG %pS GND nmos) {/Times-Roman cf} 2 4 0 1.00 -244 -139 
 infolabel
 (sim:n %pG %pS %pD) {/Times-Roman cf} 2 4 0 1.00 -244 -187 infolabel
+0.180 0.545 0.341 scb
+mark @qss_offset (Qss Offset=) {CR} @mu_offset (Mu Offset=) {CR} @na_offset
+(Na Offset=) {CR} @drain_area (Drain Area=) {CR} @source_area (Source Area=)
+{CR} @source_voltage_on_reset (Source Voltage On Reset=) {CR}
+@drain_voltage_on_reset (Drain Voltage On Reset=) {CR} @gate_voltage_on_reset
+(Gate Voltage On Reset=) {CR} @length (L=) {CR} @width (W=) {CR} @mult (M=)
+{CR} (chipmunk:NFET7T 1=%pG 2=%pD 3=%pS) {/Times-Roman cf} ctmk 12 0 1.00 -244
+-219 infolabel
+0.647 0.165 0.165 scb
+mark @length (/) @width (x) @mult {/Times-Roman cf} ctmk 20 0 0.70 16 0 label
 endgate
 } def
 
 /PFET7T {
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@drain_voltage_on_reset (default) /@source_voltage_on_reset (default)
+/@width (6) /@length (4) /@source_area (default) /@drain_area (default)
+/@na_offset (default) /@mu_offset (default) /@qss_offset (default) >>
 begingate
 1 1.00 -36 -28 -36 28 2 polygon
 1 1.00 -52 0 -64 0 2 polygon
@@ -13425,13 +16006,30 @@ begingate
 (spice:M%i %pD %pG %pS Vdd pmos) {/Times-Roman cf} 2 4 0 1.00 -196 -139 
 infolabel
 (sim:p %pG %pS %pD) {/Times-Roman cf} 2 4 0 1.00 -196 -187 infolabel
+0.180 0.545 0.341 scb
+mark @qss_offset (Qss Offset=) {CR} @mu_offset (Mu Offset=) {CR} @na_offset
+(Na Offset=) {CR} @drain_area (Drain Area=) {CR} @source_area (Source Area=)
+{CR} @source_voltage_on_reset (Source Voltage On Reset=) {CR}
+@drain_voltage_on_reset (Drain Voltage On Reset=) {CR} @gate_voltage_on_reset
+(Gate Voltage On Reset=) {CR} @length (L=) {CR} @width (W=) {CR} @mult (M=)
+{CR} (chipmunk:PFET7T 1=%pG 2=%pS 3=%pD) {/Times-Roman cf} ctmk 12 0 1.00 -244
+-219 infolabel
+0.647 0.165 0.165 scb
+mark @length (/) @width (x) @mult {/Times-Roman cf} ctmk 20 0 0.70 16 0 label
 endgate
 } def
 
 /NFET7F {
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@drain_voltage_on_reset (default) /@source_voltage_on_reset (default)
+/@well_voltage_on_reset (default) /@width (6) /@length (4)
+/@source_area (default) /@drain_area (default) /@well_area (default)
+/@na_offset (default) /@mu_offset (default) /@qss_offset (default) >>
 begingate
 1 1.00 -24 0 16 0 2 polygon
-1.00 0 0 0 NFET7T
+1 1.00 -36 -28 -36 28 2 polygon
+1 1.00 -36 0 -64 0 2 polygon
+1 1.00 0 -64 0 -28 -24 -28 -24 28 0 28 0 64 6 polygon
 1.000 0.000 0.000 scb
 (G) {/Helvetica cf} 2 7 0 1.00 -64 0 pinlabel
 (S) {/Helvetica cf} 2 13 0 1.00 0 -64 pinlabel
@@ -13441,13 +16039,33 @@ begingate
 (spice:M%i %pD %pG %pS %pB nmos) {/Times-Roman cf} 2 4 0 1.00 -244 -139 
 infolabel
 (sim:n %pG %pS %pD) {/Times-Roman cf} 2 4 0 1.00 -244 -187 infolabel
+0.180 0.545 0.341 scb
+mark @qss_offset (Qss Offset=) {CR} @mu_offset (Mu Offset=) {CR} @na_offset
+(Na Offset=) {CR} @well_area (Well Area=) {CR} @drain_area (Drain Area=) {CR}
+@source_area (Source Area=) {CR} @well_voltage_on_reset
+(Well Voltage On Reset=) {CR} @source_voltage_on_reset
+(Source Voltage On Reset=) {CR} @drain_voltage_on_reset
+(Drain Voltage On Reset=) {CR} @gate_voltage_on_reset (Gate Voltage On Reset=)
+{CR} @length (L=) {CR} @width (W=) {CR} @mult (M=) {CR}
+(chipmunk:NFET7F 1=%pG 2=%pD 3=%pS 4=%pB) {/Times-Roman cf} ctmk 12 0 1.00
+-244 -219 infolabel
+0.647 0.165 0.165 scb
+mark @length (/) @width (x) @mult {/Times-Roman cf} ctmk 20 0 0.70 24 -22 label
 endgate
 } def
 
 /PFET7F {
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@drain_voltage_on_reset (default) /@source_voltage_on_reset (default)
+/@well_voltage_on_reset (default) /@width (6) /@length (4)
+/@source_area (default) /@drain_area (default) /@well_area (default)
+/@na_offset (default) /@mu_offset (default) /@qss_offset (default) >>
 begingate
 1 1.00 -24 0 16 0 2 polygon
-1.00 0 0 0 PFET7T
+1 1.00 -36 -28 -36 28 2 polygon
+1 1.00 -52 0 -64 0 2 polygon
+1 1.00 0 -64 0 -28 -24 -28 -24 28 0 28 0 64 6 polygon
+1 1.00 -44 0 8 0.00 360.00 xcarc
 1.000 0.000 0.000 scb
 (S) {/Helvetica cf} 2 9 0 1.00 0 64 pinlabel
 (D) {/Helvetica cf} 2 13 0 1.00 0 -64 pinlabel
@@ -13457,6 +16075,18 @@ begingate
 (spice:M%i %pD %pG %pS %pB pmos) {/Times-Roman cf} 2 4 0 1.00 -196 -139 
 infolabel
 (sim:p %pG %pS %pD) {/Times-Roman cf} 2 4 0 1.00 -196 -187 infolabel
+0.180 0.545 0.341 scb
+mark @qss_offset (Qss Offset=) {CR} @mu_offset (Mu Offset=) {CR} @na_offset
+(Na Offset=) {CR} @well_area (Well Area=) {CR} @drain_area (Drain Area=) {CR}
+@source_area (Source Area=) {CR} @well_voltage_on_reset
+(Well Voltage On Reset=) {CR} @source_voltage_on_reset
+(Source Voltage On Reset=) {CR} @drain_voltage_on_reset
+(Drain Voltage On Reset=) {CR} @gate_voltage_on_reset (Gate Voltage On Reset=)
+{CR} @length (L=) {CR} @width (W=) {CR} @mult (M=) {CR}
+(chipmunk:PFET7F 1=%pG 2=%pS 3=%pD 4=%pB) {/Times-Roman cf} ctmk 12 0 1.00
+-244 -219 infolabel
+0.647 0.165 0.165 scb
+mark @length (/) @width (x) @mult {/Times-Roman cf} ctmk 20 0 0.70 24 -22 label
 endgate
 } def
 
@@ -13482,58 +16112,190 @@ endgate
 } def
 
 /NPN1 {
-begingate
+<< /@mult (1) /@base_voltage_on_reset (default)
+/@base_to_substrate_capacitance (default)
+/@collector_voltage_on_reset (default)
+/@collector_to_substrate_capacitance (default)
+/@emitter_voltage_on_reset (default)
+/@emitter_to_substrate_capacitance (default)
+/@base_to_emitter_capacitance (default)
+/@base_to_collector_capacitance (default) /@forward_gain (default)
+/@reverse_gain (default) /@is (default) /@kt_q (default)
+/@crowbar_voltage (default) >> begingate
 1 1.00 -16 0 -32 0 2 polygon
 1 1.00 -16 48 -16 -48 2 polygon
 1 1.00 32 48 -16 22 2 polygon
-1 1.00 32 48 32 64 2 polygon
 1 1.00 32 -48 -16 -22 2 polygon
-1 1.00 32 -48 32 -64 2 polygon
 1.00 120 32 -48 arrowhead
 1.000 0.000 0.000 scb
-(C) {/Times-Roman cf} 2 9 0 1.00 32 64 pinlabel
+(C) {/Times-Roman cf} 2 9 0 1.00 32 48 pinlabel
 (B) {/Times-Roman cf} 2 7 0 1.00 -32 0 pinlabel
-(E) {/Times-Roman cf} 2 13 0 1.00 32 -64 pinlabel
+(E) {/Times-Roman cf} 2 13 0 1.00 32 -48 pinlabel
 0.180 0.545 0.341 scb
 (spice:Q%i %pC %pB %pE npn) {/Times-Roman cf} 2 4 0 1.00 -244 -139 infolabel
 (sim:b %pB %pE %pC) {/Times-Roman cf} 2 4 0 1.00 -244 -187 infolabel
+0.180 0.545 0.341 scb
+mark @crowbar_voltage (Crowbar Voltage=) {CR} @kt_q (Kt/q=) {CR} @is (Is=)
+{CR} @reverse_gain (Reverse gain=) {CR} @forward_gain (Forward gain=) {CR}
+@base_to_collector_capacitance (Base to Collector Capacitance=) {CR}
+@base_to_emitter_capacitance (Base to Emitter Capacitance=) {CR}
+@emitter_to_substrate_capacitance (Emitter to Substrate Capacitance=) {CR}
+@emitter_voltage_on_reset (Emitter Voltage on Reset=) {CR}
+@collector_to_substrate_capacitance (Collector to Substrate Capacitance=) {CR}
+@collector_voltage_on_reset (Collector Voltage on Reset=) {CR}
+@base_to_substrate_capacitance (Base to Substrate Capacitance=) {CR}
+@base_voltage_on_reset (Base Voltage on Reset=) {CR} @mult (M=) {CR}
+(chipmunk:NPN1 1=%pB 2=%pC 3=%pE) {/Times-Roman cf} ctmk 12 0 1.00 -244 -219
+infolabel
+endgate
+} def
+
+/NPN2 {
+<< /@mult (1) /@base_voltage_on_reset (default)
+/@base_to_substrate_capacitance (default)
+/@collector_voltage_on_reset (default)
+/@collector_to_substrate_capacitance (default)
+/@emitter_voltage_on_reset (default)
+/@emitter_to_substrate_capacitance (default)
+/@base_to_emitter_capacitance (default)
+/@base_to_collector_capacitance (default) /@forward_gain (default)
+/@reverse_gain (default) /@is (default) /@kt_q (default)
+/@crowbar_voltage (default) /@va (default) >> begingate
+1 1.00 -16 0 -32 0 2 polygon
+1 1.00 -16 48 -16 -48 2 polygon
+1 1.00 32 48 -16 22 2 polygon
+1 1.00 32 -48 -16 -22 2 polygon
+1.00 120 32 -48 arrowhead
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 9 0 1.00 32 48 pinlabel
+(B) {/Times-Roman cf} 2 7 0 1.00 -32 0 pinlabel
+(E) {/Times-Roman cf} 2 13 0 1.00 32 -48 pinlabel
+0.180 0.545 0.341 scb
+(spice:Q%i %pC %pB %pE npn) {/Times-Roman cf} 2 4 0 1.00 -244 -139 infolabel
+(sim:b %pB %pE %pC) {/Times-Roman cf} 2 4 0 1.00 -244 -187 infolabel
+0.180 0.545 0.341 scb
+mark @va (Va=) {CR} @crowbar_voltage (Crowbar Voltage=) {CR} @kt_q (Kt/q=)
+{CR} @is (Is=) {CR} @reverse_gain (Reverse gain=) {CR} @forward_gain
+(Forward gain=) {CR} @base_to_collector_capacitance
+(Base to Collector Capacitance=) {CR} @base_to_emitter_capacitance
+(Base to Emitter Capacitance=) {CR} @emitter_to_substrate_capacitance
+(Emitter to Substrate Capacitance=) {CR} @emitter_voltage_on_reset
+(Emitter Voltage on Reset=) {CR} @collector_to_substrate_capacitance
+(Collector to Substrate Capacitance=) {CR} @collector_voltage_on_reset
+(Collector Voltage on Reset=) {CR} @base_to_substrate_capacitance
+(Base to Substrate Capacitance=) {CR} @base_voltage_on_reset
+(Base Voltage on Reset=) {CR} @mult (M=) {CR}
+(chipmunk:NPN2 1=%pB 2=%pC 3=%pE) {/Times-Roman cf} ctmk 12 0 1.00 -244 -219
+infolabel
 endgate
 } def
 
 /PNP1 {
-begingate
+<< /@mult (1) /@base_voltage_on_reset (default)
+/@base_to_substrate_capacitance (default)
+/@collector_voltage_on_reset (default)
+/@collector_to_substrate_capacitance (default)
+/@emitter_voltage_on_reset (default)
+/@emitter_to_substrate_capacitance (default)
+/@base_to_emitter_capacitance (default)
+/@base_to_collector_capacitance (default) /@forward_gain (default)
+/@reverse_gain (default) /@is (default) /@kt_q (default)
+/@crowbar_voltage (default) >> begingate
 1 1.00 -16 0 -32 0 2 polygon
 1 1.00 -16 48 -16 -48 2 polygon
 1 1.00 32 48 -16 22 2 polygon
-1 1.00 32 48 32 64 2 polygon
 1 1.00 32 -48 -16 -22 2 polygon
-1 1.00 32 -48 32 -64 2 polygon
 1.00 240 -16 22 arrowhead
 1.000 0.000 0.000 scb
-(C) {/Times-Roman cf} 2 13 0 1.00 32 -64 pinlabel
+(C) {/Times-Roman cf} 2 13 0 1.00 32 -48 pinlabel
 (B) {/Times-Roman cf} 2 7 0 1.00 -32 0 pinlabel
-(E) {/Times-Roman cf} 2 9 0 1.00 32 64 pinlabel
+(E) {/Times-Roman cf} 2 9 0 1.00 32 48 pinlabel
 0.180 0.545 0.341 scb
 (spice:Q%i %pC %pB %pE pnp) {/Times-Roman cf} 2 4 0 1.00 -244 -139 infolabel
+0.180 0.545 0.341 scb
+mark @crowbar_voltage (Crowbar Voltage=) {CR} @kt_q (Kt/q=) {CR} @is (Is=)
+{CR} @reverse_gain (Reverse gain=) {CR} @forward_gain (Forward gain=) {CR}
+@base_to_collector_capacitance (Base to Collector Capacitance=) {CR}
+@base_to_emitter_capacitance (Base to Emitter Capacitance=) {CR}
+@emitter_to_substrate_capacitance (Emitter to Substrate Capacitance=) {CR}
+@emitter_voltage_on_reset (Emitter Voltage on Reset=) {CR}
+@collector_to_substrate_capacitance (Collector to Substrate Capacitance=) {CR}
+@collector_voltage_on_reset (Collector Voltage on Reset=) {CR}
+@base_to_substrate_capacitance (Base to Substrate Capacitance=) {CR}
+@base_voltage_on_reset (Base Voltage on Reset=) {CR} @mult (M=) {CR}
+(chipmunk:PNP1 1=%pB 2=%pC 3=%pE) {/Times-Roman cf} ctmk 12 0 1.00 -244 -171
+infolabel
+endgate
+} def
+
+/PNP2 {
+<< /@mult (1) /@base_voltage_on_reset (default)
+/@base_to_substrate_capacitance (default)
+/@collector_voltage_on_reset (default)
+/@collector_to_substrate_capacitance (default)
+/@emitter_voltage_on_reset (default)
+/@emitter_to_substrate_capacitance (default)
+/@base_to_emitter_capacitance (default)
+/@base_to_collector_capacitance (default) /@forward_gain (default)
+/@reverse_gain (default) /@is (default) /@kt_q (default)
+/@crowbar_voltage (default) /@va (default) >> begingate
+1 1.00 -16 0 -32 0 2 polygon
+1 1.00 -16 48 -16 -48 2 polygon
+1 1.00 32 48 -16 22 2 polygon
+1 1.00 32 -48 -16 -22 2 polygon
+1.00 240 -16 22 arrowhead
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 13 0 1.00 32 -48 pinlabel
+(B) {/Times-Roman cf} 2 7 0 1.00 -32 0 pinlabel
+(E) {/Times-Roman cf} 2 9 0 1.00 32 48 pinlabel
+0.180 0.545 0.341 scb
+(spice:Q%i %pC %pB %pE pnp) {/Times-Roman cf} 2 4 0 1.00 -244 -139 infolabel
+0.180 0.545 0.341 scb
+mark @va (Va=) {CR} @crowbar_voltage (Crowbar Voltage=) {CR} @kt_q (Kt/q=)
+{CR} @is (Is=) {CR} @reverse_gain (Reverse gain=) {CR} @forward_gain
+(Forward gain=) {CR} @base_to_collector_capacitance
+(Base to Collector Capacitance=) {CR} @base_to_emitter_capacitance
+(Base to Emitter Capacitance=) {CR} @emitter_to_substrate_capacitance
+(Emitter to Substrate Capacitance=) {CR} @emitter_voltage_on_reset
+(Emitter Voltage on Reset=) {CR} @collector_to_substrate_capacitance
+(Collector to Substrate Capacitance=) {CR} @collector_voltage_on_reset
+(Collector Voltage on Reset=) {CR} @base_to_substrate_capacitance
+(Base to Substrate Capacitance=) {CR} @base_voltage_on_reset
+(Base Voltage on Reset=) {CR} @mult (M=) {CR}
+(chipmunk:PNP2 1=%pB 2=%pC 3=%pE) {/Times-Roman cf} ctmk 12 0 1.00 -244 -171
+infolabel
 endgate
 } def
 
 /RESFLOAT {
-begingate
+<< /@value (1k) /@reset_voltage_on_top_pin (default)
+/@top_pin_capacitance (default) /@reset_voltage_on_bottom_pin (default)
+/@bottom_pin_capacitance (default) >> begingate
 1 1.00 0 -48 0 -36 2 polygon
 1 1.00 0 48 0 36 2 polygon
 1 1.00 0 -36 -12 -30 14 -18 -12 -6 14 6 -12 18 12 30 0 36 8 polygon
 1.000 0.000 0.000 scb
-(r.1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
-(r.2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(r.1) {/Times-Roman cf} 2 9 0 1.00 0 48 pinlabel
+(r.2) {/Times-Roman cf} 2 13 0 1.00 0 -48 pinlabel
 0.180 0.545 0.341 scb
-(spice:R%i %pr.1 %pr.2 1.0K) {/Times-Roman cf} 2 0 0 1.00 -208 -160 infolabel
+mark @value (spice:R%i %pr.1 %pr.2 ) {/Times-Roman cf} ctmk 0 0 1.00 -208 -160 infolabel
 (sim:r %pr.1 %pr.2) {/Times-Roman cf} 2 0 0 1.00 -208 -208 infolabel
+0.180 0.545 0.341 scb
+mark @bottom_pin_capacitance (Bottom Pin Capacitance=) {CR}
+@reset_voltage_on_bottom_pin (Reset Voltage on Bottom Pin=) {CR}
+@top_pin_capacitance (Top Pin Capacitance=) {CR} @reset_voltage_on_top_pin
+(Reset Voltage on Top Pin=) {CR} @value (Resistance=) {CR}
+(chipmunk:RESFLOAT 1=%pr.1 2=%pr.2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -240
+infolabel
+0.647 0.165 0.165 scb
+mark @value {/Times-Roman cf} ctmk 20 0 0.70 24 0 label
 endgate
 } def
 
 /CAPFLOAT {
-begingate
+<< /@value (300f) /@reset_voltage_on_top_pin (default)
+/@top_pin_capacitance (default) /@reset_voltage_on_bottom_pin (default)
+/@bottom_pin_capacitance (default) >> begingate
 1 1.00 0 -64 0 -6 2 polygon
 1 1.00 0 64 0 6 2 polygon
 1 1.00 -32 -6 32 -6 2 polygon
@@ -13542,13 +16304,93 @@ begingate
 (c.1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
 (c.2) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
 0.180 0.545 0.341 scb
-(spice:C%i %pc.1 %pc.2 1.0P) {/Times-Roman cf} 2 0 0 1.00 -208 -160 infolabel
+mark @value (spice:C%i %pc.1 %pc.2 ) {/Times-Roman cf} ctmk 0 0 1.00 -208 -160 infolabel
 (sim:c %pc.1 %pc.2) {/Times-Roman cf} 2 0 0 1.00 -208 -208 infolabel
+0.180 0.545 0.341 scb
+mark @bottom_pin_capacitance (Bottom Pin Capacitance=) {CR}
+@reset_voltage_on_bottom_pin (Reset Voltage on Bottom Pin=) {CR}
+@top_pin_capacitance (Top Pin Capacitance=) {CR} @reset_voltage_on_top_pin
+(Reset Voltage on Top Pin=) {CR} @value (Capacitance=) {CR}
+(chipmunk:CAPFLOAT 1=%pc.1 2=%pc.2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -240
+infolabel
+0.647 0.165 0.165 scb
+mark @value {/Times-Roman cf} ctmk 20 0 0.70 38 0 label
+endgate
+} def
+
+/INDFLOAT {
+<< /@value (1u) /@memory_current_on_reset (default)
+/@reset_voltage_on_top_pin (default) /@top_pin_capacitance (default)
+/@reset_voltage_on_bottom_pin (default) /@bottom_pin_capacitance (default) >>
+begingate
+1 1.00 0 64 0 40 2 polygon
+1 1.00 0 -48 0 -32 2 polygon
+1 1.00 0 31 9 -90.00 90.00 xcarc
+1 1.00 0 13 9 -90.00 90.00 xcarc
+1 1.00 0 -5 9 -90.00 90.00 xcarc
+1 1.00 0 -23 9 -90.00 90.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(2) {/Times-Roman cf} 2 13 0 1.00 0 -48 pinlabel
+0.180 0.545 0.341 scb
+mark @bottom_pin_capacitance (Bottom Pin Capacitance=) {CR}
+@reset_voltage_on_bottom_pin (Reset Voltage on Bottom Pin=) {CR}
+@top_pin_capacitance (Top Pin Capacitance=) {CR} @reset_voltage_on_top_pin
+(Reset Voltage on Top Pin=) {CR} @memory_current_on_reset
+(Memory Current on Reset=) {CR} @value (Inductance=) {CR}
+(chipmunk:INDFLOAT 1=%p1 2=%p2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -134
+infolabel
+0.647 0.165 0.165 scb
+mark @value {/Times-Roman cf} ctmk 20 0 0.70 24 4 label
+endgate
+} def
+
+/DTOA {
+<< /@output_resistance (50) /@low_voltage (0) /@high_voltage (5)
+/@rise_time (1n) /@fall_time (1n) /@reset_voltage_on_pin_capacitor (default)
+/@pin_capacitance (default) >> begingate
+1 1.00 -48 0 -24 0 2 polygon
+1 1.00 24 0 48 0 2 polygon
+0 1.00 -24 -28 -24 28 24 0 3 polygon
+249 1.00 -24 -28 -24 28 0 14 0 -14 4 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 4 0 1.00 48 0 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -48 0 pinlabel
+0.180 0.545 0.341 scb
+mark @pin_capacitance (Pin Capacitance=) {CR} @reset_voltage_on_pin_capacitor
+(Reset Voltage on Pin Capacitor=) {CR} @fall_time (Fall time=) {CR} @rise_time
+(Rise time=) {CR} @high_voltage (High voltage=) {CR} @low_voltage
+(Low voltage=) {CR} @output_resistance (Output resistance=) {CR}
+(chipmunk:DTOA 1=%p1 2=%p2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -102
+infolabel
+0.647 0.165 0.165 scb
+mark (V) @high_voltage (/) @low_voltage {/Times-Roman cf} ctmk 29 0 0.70 0 -36 label
+endgate
+} def
+
+/ATOD {
+<< /@low_threshold (1.5) /@high_threshold (3.5) >> begingate
+1 1.00 -48 0 -24 0 2 polygon
+1 1.00 24 0 48 0 2 polygon
+0 1.00 -24 -28 -24 28 24 0 3 polygon
+249 1.00 0 -14 0 14 24 0 3 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -48 0 pinlabel
+(2) {/Times-Roman cf} 2 4 0 1.00 48 0 pinlabel
+0.180 0.545 0.341 scb
+mark @high_threshold (High threshold=) {CR} @low_threshold (Low threshold=)
+{CR} (chipmunk:ATOD 1=%p1 2=%p2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -102
+infolabel
+0.647 0.165 0.165 scb
+mark (V) @high_threshold (/) @low_threshold {/Times-Roman cf} ctmk 29 0 0.70 0 -36 label
 endgate
 } def
 
 /MOSCAP {
-begingate
+<< /@device_model (default) (lindex {default Linear Nonlinear} 0) pop /@total_capacitance_2 (default)
+/@total_capacitance_3 (default) /@vtn (default) /@vtp (default)
+/@kt_qn (default) /@reset_voltage_on_pin (default)
+/@parasitic_capacitance_of_pin (default) >> begingate
 1 1.00 0 4 0 64 2 polygon
 1 1.00 -64 4 64 4 2 polygon
 1 1.00 -64 -4 -8 -4 2 polygon
@@ -13560,6 +16402,50 @@ begingate
 1 1.00 -48 -44 -24 -44 2 polygon
 1 1.00 -40 -52 -32 -52 2 polygon
 (Vdd) {/Helvetica cf} 2 29 0 0.60 36 -40 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @parasitic_capacitance_of_pin (Parasitic Capacitance Of Pin=) {CR}
+@reset_voltage_on_pin (Reset Voltage On Pin=) {CR} @kt_qn (Kt/qn=) {CR} @vtp
+(Vtp=) {CR} @vtn (Vtn=) {CR} @total_capacitance_3 (3 Total Capacitance=) {CR}
+@total_capacitance_2 (2 Total Capacitance=) {CR} @device_model (Device Model=)
+{CR} (chipmunk:MOSCAP 1=%p1) {/Times-Roman cf} ctmk 12 0 1.00 -244 -102
+infolabel
+endgate
+} def
+
+/NUMBERS {
+<< /@vdd (default) /@maximum_voltage_change_per_timestep (default)
+/@highest_voltage_permitted (default) /@lowest_voltage_permitted (default)
+/@maximum_timestep (default) /@minimum_timestep_to_relax_accuracy (default)
+/@minimum_timestep_to_abort_simulation (default)
+/@relative_error_tolerance (default) /@epsilon_for_equation_solver (default)
+/@epsilon_for_error_check (default) /@timestep_scaling_factor (default)
+/@maximum_iteration_scaling_factor (default)
+/@maximum_iterations_for_initial_attempt (default)
+/@range_of_optimal_voltage_change (default)
+/@initial_guess_for_zero_volt_node (default) /@node_capacitance (default) >>
+begingate
+0 1.00 -64 -24 -64 24 64 24 64 -24 4 polygon
+(NUMBERS) {/Times-Roman cf} 2 21 0 0.65 0 0 label
+0.180 0.545 0.341 scb
+mark @node_capacitance (Node capacitance=) {CR}
+@initial_guess_for_zero_volt_node (Initial guess for zero volt node=) {CR}
+@range_of_optimal_voltage_change (Range of optimal voltage change=) {CR}
+@maximum_iterations_for_initial_attempt
+(Maximum iterations for initial attempt=) {CR}
+@maximum_iteration_scaling_factor (Maximum iteration scaling factor=) {CR}
+@timestep_scaling_factor (Timestep scaling factor=) {CR}
+@epsilon_for_error_check (Epsilon for error check=) {CR}
+@epsilon_for_equation_solver (Epsilon for equation solver=) {CR}
+@relative_error_tolerance (Relative error tolerance=) {CR}
+@minimum_timestep_to_abort_simulation (Minimum timestep to abort simulation=)
+{CR} @minimum_timestep_to_relax_accuracy (Minimum timestep to relax accuracy=)
+{CR} @maximum_timestep (Maximum timestep=) {CR} @lowest_voltage_permitted
+(Lowest voltage permitted=) {CR} @highest_voltage_permitted
+(Highest voltage permitted=) {CR} @maximum_voltage_change_per_timestep
+(Maximum voltage change per timestep=) {CR} @vdd (Vdd=) {CR}
+(chipmunk:NUMBERS) {/Times-Roman cf} ctmk 12 0 1.00 -244 -102 infolabel
 endgate
 } def
 
@@ -13572,22 +16458,118 @@ begingate
 endgate
 } def
 
+/DIODE1 {
+<< /@is (default) /@kt_qn (default) /@crowbar_voltage (default)
+/@reset_voltage_on_left_pin (default) /@left_pin_capacitance (default)
+/@reset_voltage_on_right_pin (default) /@right_pin_capacitance (default) >>
+begingate
+1 1.00 0 -48 0 -16 2 polygon
+1 1.00 0 48 0 16 2 polygon
+1 1.00 -18 -16 18 -16 2 polygon
+248 1.00 -18 16 0 -16 18 16 3 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 9 0 1.00 0 48 pinlabel
+(2) {/Times-Roman cf} 2 13 0 1.00 0 -48 pinlabel
+0.180 0.545 0.341 scb
+mark @right_pin_capacitance (Right Pin Capacitance=) {CR}
+@reset_voltage_on_right_pin (Reset Voltage on Right Pin=) {CR}
+@left_pin_capacitance (Left Pin Capacitance=) {CR} @reset_voltage_on_left_pin
+(Reset Voltage on Left Pin=) {CR} @crowbar_voltage (Crowbar Voltage=) {CR}
+@kt_qn (kT/qn=) {CR} @is (Is=) {CR} (chipmunk:DIODE1 1=%p1 2=%p2)
+{/Times-Roman cf} ctmk 12 0 1.00 -244 -102 infolabel
+endgate
+} def
+
 /OPAMP {
+<< /@amplifier_offset_voltage (default)
+/@fraction_of_positive_current_at_output (default)
+/@fraction_of_negative_current_at_output (default)
+/@kt_qn_for_differential_inputs (default) /@diode_leakage_current (default)
+/@vt (default) /@early_voltage (default)
+/@kt_qn_for_non_input_transistors (default)
+/@vset_other_pins_capacitance (default)
+/@vout_vplus_vminus_capacitance (default) /@vplus_vminus_capacitance (default)
+/@vminus_voltage_on_reset (default) /@vminus_node_capacitance (default)
+/@vplus_voltage_on_reset (default) /@vplus_node_capacitance (default)
+/@vset_voltage_on_reset (default) /@vset_node_capacitance (default)
+/@vout_voltage_on_reset (default) /@vout_node_capacitance (default) >>
 begingate
 1 1.00 0 -40 0 -80 2 polygon
 0 1.00 -80 -80 -80 80 80 0 3 polygon
 (-) {/Symbol cf} 2 5 0 1.00 -64 46 label
 (+) {/Symbol cf} 2 5 0 1.00 -64 -46 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -80 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -80 -48 pinlabel
+(3) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+mark @vout_node_capacitance (Vout node capacitance=) {CR}
+@vout_voltage_on_reset (Vout voltage on reset=) {CR} @vset_node_capacitance
+(Vset node capacitance=) {CR} @vset_voltage_on_reset (Vset voltage on reset=)
+{CR} @vplus_node_capacitance (Vplus node capacitance=) {CR}
+@vplus_voltage_on_reset (Vplus voltage on reset=) {CR}
+@vminus_node_capacitance (Vminus node capacitance=) {CR}
+@vminus_voltage_on_reset (Vminus voltage on reset=) {CR}
+@vplus_vminus_capacitance (Vplus - Vminus capacitance=) {CR}
+@vout_vplus_vminus_capacitance (Vout - Vplus,Vminus capacitance=) {CR}
+@vset_other_pins_capacitance (Vset - other pins capacitance=) {CR}
+@kt_qn_for_non_input_transistors (Kt/qn for non-input transistors=) {CR}
+@early_voltage (Early voltage=) {CR} @vt (Vt=) {CR} @diode_leakage_current
+(Diode leakage current=) {CR} @kt_qn_for_differential_inputs
+(Kt/qn for differential inputs=) {CR} @fraction_of_negative_current_at_output
+(Fraction of negative current at output=) {CR}
+@fraction_of_positive_current_at_output
+(Fraction of positive current at output=) {CR} @amplifier_offset_voltage
+(Amplifier offset voltage=) {CR} (chipmunk:OPAMP 1=%p1 2=%p2 3=%p3 4=%p4)
+{/Times-Roman cf} ctmk 12 0 1.00 -244 -166 infolabel
 endgate
 } def
 
 /WRAMP {
+<< /@amplifier_offset_voltage (default)
+/@fraction_of_positive_current_at_output (default)
+/@fraction_of_negative_current_at_output (default)
+/@kt_qn_for_differential_inputs (default) /@diode_leakage_current (default)
+/@vt (default) /@early_voltage (default)
+/@kt_qn_for_non_input_transistors (default)
+/@vset_other_pins_capacitance (default)
+/@vout_vplus_vminus_capacitance (default) /@vplus_vminus_capacitance (default)
+/@vminus_voltage_on_reset (default) /@vminus_node_capacitance (default)
+/@vplus_voltage_on_reset (default) /@vplus_node_capacitance (default)
+/@vset_voltage_on_reset (default) /@vset_node_capacitance (default)
+/@vout_voltage_on_reset (default) /@vout_node_capacitance (default) >>
 begingate
 1 1.00 0 -80 0 -45 2 polygon
 1 1.00 48 0 80 0 2 polygon
 0 1.00 -80 -80 -80 80 48 24 48 -24 4 polygon
 (-) {/Symbol cf} 2 5 0 1.00 -64 46 label
 (+) {/Symbol cf} 2 5 0 1.00 -64 -46 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -80 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -80 -48 pinlabel
+(3) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+mark @vout_node_capacitance (Vout node capacitance=) {CR}
+@vout_voltage_on_reset (Vout voltage on reset=) {CR} @vset_node_capacitance
+(Vset node capacitance=) {CR} @vset_voltage_on_reset (Vset voltage on reset=)
+{CR} @vplus_node_capacitance (Vplus node capacitance=) {CR}
+@vplus_voltage_on_reset (Vplus voltage on reset=) {CR}
+@vminus_node_capacitance (Vminus node capacitance=) {CR}
+@vminus_voltage_on_reset (Vminus voltage on reset=) {CR}
+@vplus_vminus_capacitance (Vplus - Vminus capacitance=) {CR}
+@vout_vplus_vminus_capacitance (Vout - Vplus,Vminus capacitance=) {CR}
+@vset_other_pins_capacitance (Vset - other pins capacitance=) {CR}
+@kt_qn_for_non_input_transistors (Kt/qn for non-input transistors=) {CR}
+@early_voltage (Early voltage=) {CR} @vt (Vt=) {CR} @diode_leakage_current
+(Diode leakage current=) {CR} @kt_qn_for_differential_inputs
+(Kt/qn for differential inputs=) {CR} @fraction_of_negative_current_at_output
+(Fraction of negative current at output=) {CR}
+@fraction_of_positive_current_at_output
+(Fraction of positive current at output=) {CR} @amplifier_offset_voltage
+(Amplifier offset voltage=) {CR} (chipmunk:WRAMP 1=%p1 2=%p2 3=%p3 4=%p4)
+{/Times-Roman cf} ctmk 12 0 1.00 -244 -166 infolabel
 endgate
 } def
 
@@ -13606,17 +16588,35 @@ endgate
 } def
 
 /MMETER {
-begingate
+<</@_value (-) (xcircuit::simmeter {-32 -32}) pop
+/@decimal_digits (3) /@meter_function (Voltage) (lindex {Voltage Current} 0) pop >> begingate
 1 1.00 -24 -24 -8 -8 2 polygon
 0 1.00 -8 -8 -8 8 8 8 8 -8 4 polygon
 0.75 225 -32 -32 arrowhead
+mark @_value {/Helvetica cf} ctmk 16 0 0.75 16 0 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -32 -32 pinlabel
+0.180 0.545 0.341 scb
+mark @meter_function (Meter Function=) {CR} @decimal_digits (Decimal Digits=)
+{CR} (chipmunk:MMETER 1=%p1) {/Times-Roman cf} ctmk 12 0 1.00 -244 -134
+infolabel
 endgate
 } def
 
 /ISCOPE {
-begingate
+<</@_value (-) (xcircuit::simmeter {-32 -32}) pop
+/@decimal_digits (3) >> begingate
 1 1.00 8 8 32 32 48 32 3 polygon
-1.00 0 0 0 MMETER
+1 1.00 -24 -24 -8 -8 2 polygon
+0 1.00 -8 -8 -8 8 8 8 8 -8 4 polygon
+0.75 225 -32 -32 arrowhead
+mark @_value {/Helvetica cf} ctmk 16 0 0.75 16 -8 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -32 -32 pinlabel
+(2) {/Times-Roman cf} 2 4 0 1.00 48 32 pinlabel
+0.180 0.545 0.341 scb
+mark @decimal_digits (Decimal Digits=) {CR} (chipmunk:ISCOPE 1=%p1 2=%p2)
+{/Times-Roman cf} ctmk 12 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13627,6 +16627,7 @@ begingate
 1.000 0.000 0.000 scb
 (out) {/Times-Roman cf} 2 4 0 1.00 -48 0 pinlabel
 (out) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(out) {/Times-Roman cf} 2 4 0 1.00 -80 0 pinlabel
 endgate
 } def
 
@@ -13677,6 +16678,12 @@ begingate
 257 1.00 -16 16 4 0.00 360.00 xcarc
 257 1.00 16 16 4 0.00 360.00 xcarc
 -0.60 340 -15 12 arrowhead
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 13 0 1.00 0 -32 pinlabel
+(1) {/Times-Roman cf} 2 7 0 1.00 -16 16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 16 16 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:SW2 1=%p1 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -13694,24 +16701,121 @@ begingate
 257 1.00 -48 -16 4 0.00 360.00 xcarc
 0.60 200 17 -12 arrowhead
 0.60 200 -47 -11 arrowhead
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -32 32 pinlabel
+(1) {/Times-Roman cf} 2 7 0 1.00 -48 -16 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -16 -16 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 32 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 16 -16 pinlabel
+(6) {/Times-Roman cf} 2 4 0 1.00 48 -16 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:SW4 1=%p1 3=%p3 4=%p4 6=%p6) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
 /NFET5 {
-begingate
-1.00 0 0 0 NFET7T
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@gate_to_substrate_capacitance (default) /@drain_voltage_on_reset (default)
+/@drain_to_substrate_capacitance (default) /@source_voltage_on_reset (default)
+/@source_to_substrate_capacitance (default)
+/@gate_to_drain_capacitance (default) /@gate_to_source_capacitance (default)
+/@wl (1) /@vt (default) /@beta (default) /@kappa (default) /@kt_q (default)
+/@early_effect_v0 (default) >> begingate
+1 1.00 -36 -28 -36 28 2 polygon
+1 1.00 -36 0 -64 0 2 polygon
+1 1.00 0 -64 0 -28 -24 -28 -24 28 0 28 0 64 6 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(2) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(3) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @early_effect_v0 (Early Effect V0=) {CR} @kt_q (kT/q=) {CR} @kappa
+(Kappa=) {CR} @beta (Beta=) {CR} @vt (Vt=) {CR} @gate_to_source_capacitance
+(Gate to Source Capacitance=) {CR} @gate_to_drain_capacitance
+(Gate to Drain Capacitance=) {CR} @source_to_substrate_capacitance
+(Source To Substrate Capacitance=) {CR} @source_voltage_on_reset
+(Source Voltage On Reset=) {CR} @drain_to_substrate_capacitance
+(Drain To Substrate Capacitance=) {CR} @drain_voltage_on_reset
+(Drain Voltage On Reset=) {CR} @gate_to_substrate_capacitance
+(Gate To Substrate Capacitance=) {CR} @gate_voltage_on_reset
+(Gate Voltage On Reset=) {CR} @wl (W/L=) {CR} @mult (M=) {CR}
+(chipmunk:NFET5 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} ctmk 12 0 1.00 -244 -166
+infolabel
+0.647 0.165 0.165 scb
+mark @wl (x W/L=) @mult {/Times-Roman cf} ctmk 20 0 0.70 16 0 label
 endgate
 } def
 
 /PFET5 {
-begingate
-1.00 0 0 0 PFET7T
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@gate_to_substrate_capacitance (default) /@drain_voltage_on_reset (default)
+/@drain_to_substrate_capacitance (default) /@source_voltage_on_reset (default)
+/@source_to_substrate_capacitance (default)
+/@gate_to_drain_capacitance (default) /@gate_to_source_capacitance (default)
+/@wl (1) /@vt (default) /@beta (default) /@kappa (default) /@kt_q (default)
+/@early_effect_v0 (default) >> begingate
+1 1.00 -36 -28 -36 28 2 polygon
+1 1.00 -52 0 -64 0 2 polygon
+1 1.00 0 -64 0 -28 -24 -28 -24 28 0 28 0 64 6 polygon
+1 1.00 -44 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(2) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(3) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @early_effect_v0 (Early Effect V0=) {CR} @kt_q (kT/q=) {CR} @kappa
+(Kappa=) {CR} @beta (Beta=) {CR} @vt (Vt=) {CR} @gate_to_source_capacitance
+(Gate to Source Capacitance=) {CR} @gate_to_drain_capacitance
+(Gate to Drain Capacitance=) {CR} @source_to_substrate_capacitance
+(Source To Substrate Capacitance=) {CR} @source_voltage_on_reset
+(Source Voltage On Reset=) {CR} @drain_to_substrate_capacitance
+(Drain To Substrate Capacitance=) {CR} @drain_voltage_on_reset
+(Drain Voltage On Reset=) {CR} @gate_to_substrate_capacitance
+(Gate To Substrate Capacitance=) {CR} @gate_voltage_on_reset
+(Gate Voltage On Reset=) {CR} @wl (W/L=) {CR} @mult (M=) {CR}
+(chipmunk:PFET5 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} ctmk 12 0 1.00 -244 -166
+infolabel
+0.647 0.165 0.165 scb
+mark @wl (x W/L=) @mult {/Times-Roman cf} ctmk 20 0 0.70 16 0 label
 endgate
 } def
 
 /PFET6 {
-begingate
-1.00 0 0 0 PFET7F
+<< /@mult (1) /@gate_voltage_on_reset (default)
+/@gate_to_substrate_capacitance (default) /@drain_voltage_on_reset (default)
+/@drain_to_substrate_capacitance (default) /@source_voltage_on_reset (default)
+/@source_to_substrate_capacitance (default) /@well_voltage_on_reset (default)
+/@well_to_substrate_capacitance (default)
+/@gate_to_drain_capacitance (default) /@gate_to_source_capacitance (default)
+/@wl (1) /@vt (default) /@beta (default) /@kappa (default) /@kt_q (default)
+/@early_effect_v0 (default) >> begingate
+1 1.00 -24 0 16 0 2 polygon
+1 1.00 -36 -28 -36 28 2 polygon
+1 1.00 -52 0 -64 0 2 polygon
+1 1.00 0 -64 0 -28 -24 -28 -24 28 0 28 0 64 6 polygon
+1 1.00 -44 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(2) {/Times-Roman cf} 2 9 0 1.00 0 64 pinlabel
+(3) {/Times-Roman cf} 2 13 0 1.00 0 -64 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 16 0 pinlabel
+0.180 0.545 0.341 scb
+mark @early_effect_v0 (Early Effect V0=) {CR} @kt_q (kT/q=) {CR} @kappa
+(Kappa=) {CR} @beta (Beta=) {CR} @vt (Vt=) {CR} @gate_to_source_capacitance
+(Gate to Source Capacitance=) {CR} @gate_to_drain_capacitance
+(Gate to Drain Capacitance=) {CR} @well_to_substrate_capacitance
+(Well To Substrate Capacitance=) {CR} @well_voltage_on_reset
+(Well Voltage On Reset=) {CR} @source_to_substrate_capacitance
+(Source To Substrate Capacitance=) {CR} @source_voltage_on_reset
+(Source Voltage On Reset=) {CR} @drain_to_substrate_capacitance
+(Drain To Substrate Capacitance=) {CR} @drain_voltage_on_reset
+(Drain Voltage On Reset=) {CR} @gate_to_substrate_capacitance
+(Gate To Substrate Capacitance=) {CR} @gate_voltage_on_reset
+(Gate Voltage On Reset=) {CR} @wl (W/L=) {CR} @mult (M=) {CR}
+(chipmunk:PFET6 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} ctmk 12 0 1.00 -244
+-166 infolabel
+0.647 0.165 0.165 scb
+mark @wl (x W/L=) @mult {/Times-Roman cf} ctmk 20 0 0.70 24 -22 label
 endgate
 } def
 
@@ -13726,6 +16830,12 @@ begingate
 1 1.00 8 -32 24 -16 32 0 -8 -32 spline
 1 1.00 -32 16 -64 16 2 polygon
 1 1.00 -32 -16 -64 -16 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NOR 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13739,6 +16849,12 @@ begingate
 1 1.00 8 -32 24 -16 32 0 -8 -32 spline
 1 1.00 -32 16 -64 16 2 polygon
 1 1.00 -32 -16 -64 -16 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:OR 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13751,6 +16867,12 @@ begingate
 1 1.00 24 32 32 16 32 0 8 32 spline
 1 1.00 8 32 -32 32 -32 -32 8 -32 4 polygon
 1 1.00 40 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NAND 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13762,6 +16884,12 @@ begingate
 1 1.00 -32 -16 -64 -16 2 polygon
 1 1.00 24 32 32 16 32 0 8 32 spline
 1 1.00 8 32 -32 32 -32 -32 8 -32 4 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:AND 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13772,46 +16900,99 @@ begingate
 1 1.00 -24 32 16 0 -24 -32 3 polygon
 1 1.00 24 0 8 0.00 360.00 xcarc
 1 1.00 32 0 48 0 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -48 0 pinlabel
+(2) {/Times-Roman cf} 2 4 0 1.00 48 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:INV 1=%p1 2=%p2) {/Times-Roman cf} 2 4 0 1.00 -244 -118 infolabel
 endgate
 } def
 
 /LED {
-begingate
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [xcircuit::simlogic {-16 0}])
+pop >> begingate
 0 1.00 -16 -16 -16 16 16 16 16 -16 4 polygon
-1.000 0.000 0.000 scb
+p_color scb
 241 1.00 0 0 12 0.00 360.00 xcarc
 sce
 1 1.00 0 0 12 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -16 0 pinlabel
+(1) {/Times-Roman cf} 2 7 0 1.00 -16 16 pinlabel
+(1) {/Times-Roman cf} 2 9 0 1.00 0 16 pinlabel
+(1) {/Times-Roman cf} 2 4 0 1.00 16 16 pinlabel
+(1) {/Times-Roman cf} 2 4 0 1.00 16 0 pinlabel
+(1) {/Times-Roman cf} 2 4 0 1.00 16 -16 pinlabel
+(1) {/Times-Roman cf} 2 13 0 1.00 0 -16 pinlabel
+(1) {/Times-Roman cf} 2 7 0 1.00 -16 -16 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:LED 1=%p1) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
 /CLOCK {
-begingate
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [xcircuit::simlogic {64 16}])
+pop
+/p_color1 {0.000 0.000 0.000 }
+(xcircuit::light [xcircuit::simlogic {64 -16}])
+pop
+/@timing_mode (Count) (lindex {Timed Count Sync} 1) pop /@rate_2 (1) /@rate_3 (1) /@cycle_lag (1)
+/@clock_phases (Two) (lindex {Two Four} 0) pop >> begingate
 0 1.00 -40 -40 -40 40 40 40 40 -40 4 polygon
 1 1.00 40 16 64 16 2 polygon
 1 1.00 40 -16 64 -16 2 polygon
+p_color1 scb
+241 1.00 16 -16 12 0.00 360.00 xcarc
+sce
 1 1.00 16 -16 12 0.00 360.00 xcarc
-1.000 0.000 0.000 scb
+p_color scb
 241 1.00 16 16 12 0.00 360.00 xcarc
 sce
 1 1.00 16 16 12 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 4 0 1.00 64 16 pinlabel
+(2) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+0.180 0.545 0.341 scb
+mark @clock_phases (Clock phases=) {CR} @cycle_lag (Cycle lag=) {CR} @rate_3
+(3 Rate=) {CR} @rate_2 (2 Rate=) {CR} @timing_mode (Timing mode=) {CR}
+(chipmunk:CLOCK 1=%p1 2=%p2) {/Times-Roman cf} ctmk 12 0 1.00 -244 -118
+infolabel
 endgate
 } def
 
 /SWITCH {
-begingate
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light @state)
+pop /@state (0) /@action (xcircuit::toggle %h) >> begingate
 1 1.00 16 16 -16 16 -16 -16 16 -16 32 0 16 16 6 polygon
-1.000 0.000 0.000 scb
+p_color scb
 241 1.00 0 0 12 0.00 360.00 xcarc
 sce
 1 1.00 0 0 12 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 4 0 1.00 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @state (state=) {CR} (chipmunk:SWITCH 1=%p1) {/Times-Roman cf} ctmk 12 0 1.00
+-244 -102 infolabel
 endgate
 } def
 
 /PULSE {
-begingate
-1.00 0 8 0 SWITCH
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [xcircuit::simlogic {48 0}])
+pop /@action (xcircuit::chiptouch %h) >> begingate
+1 1.00 24 16 -8 16 -8 -16 24 -16 40 0 24 16 6 polygon
+p_color scb
+241 1.00 8 0 12 0.00 360.00 xcarc
+sce
+1 1.00 8 0 12 0.00 360.00 xcarc
 1 1.00 16 16 32 16 48 0 32 -16 16 -16 5 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 4 0 1.00 48 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:PULSE 1=%p1) {/Times-Roman cf} 2 4 0 1.00 -244 -118 infolabel
 endgate
 } def
 
@@ -13827,6 +17008,12 @@ begingate
 1 1.00 -40 16 -64 16 2 polygon
 1 1.00 -40 -16 -64 -16 2 polygon
 1 1.00 -24 -16 -24 16 -40 32 -40 -32 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:XNOR 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13841,6 +17028,12 @@ begingate
 1 1.00 -40 16 -64 16 2 polygon
 1 1.00 -40 -16 -64 -16 2 polygon
 1 1.00 -24 -16 -24 16 -40 32 -40 -32 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:XOR 1=%p1 2=%p2 3=%p3) {/Times-Roman cf} 2 4 0 1.00 -244 -134 infolabel
 endgate
 } def
 
@@ -13853,6 +17046,13 @@ begingate
 1 1.00 8 48 -32 48 -32 -48 8 -48 4 polygon
 1 1.00 -32 0 -64 0 2 polygon
 1 1.00 32 0 64 0 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:AND3 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -13866,6 +17066,14 @@ begingate
 1 1.00 -32 16 -64 16 2 polygon
 1 1.00 48 0 80 0 2 polygon
 1 1.00 24 64 48 32 48 0 8 64 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:AND4 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5) {/Times-Roman cf} 2 4 0 1.00 -244 -166 infolabel
 endgate
 } def
 
@@ -13883,6 +17091,18 @@ begingate
 1 1.00 -64 16 -32 16 2 polygon
 1 1.00 -64 48 -32 48 2 polygon
 1 1.00 32 -80 48 -48 48 0 8 -80 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(5) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(6) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(8) {/Times-Roman cf} 2 7 0 1.00 -64 -64 pinlabel
+(9) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:AND8 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7 8=%p8 9=%p9) {/Times-Roman cf} 2 4 0 1.00 -244 -182 infolabel
 endgate
 } def
 
@@ -13896,6 +17116,13 @@ begingate
 1 1.00 -32 0 -64 0 2 polygon
 1 1.00 48 0 64 0 2 polygon
 1 1.00 40 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NAND3 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -13910,6 +17137,14 @@ begingate
 1 1.00 56 0 8 0.00 360.00 xcarc
 1 1.00 24 -64 48 -32 48 0 8 -64 spline
 1 1.00 24 64 48 32 48 0 8 64 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NAND4 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5) {/Times-Roman cf} 2 4 0 1.00 -244 -166 infolabel
 endgate
 } def
 
@@ -13928,6 +17163,18 @@ begingate
 1 1.00 -64 16 -32 16 2 polygon
 1 1.00 -64 48 -32 48 2 polygon
 1 1.00 56 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(5) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(6) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(8) {/Times-Roman cf} 2 7 0 1.00 -64 -64 pinlabel
+(9) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NAND8 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7 8=%p8 9=%p9) {/Times-Roman cf} 2 4 0 1.00 -244 -182 infolabel
 endgate
 } def
 
@@ -13942,6 +17189,13 @@ begingate
 1 1.00 -28 0 -64 0 2 polygon
 1 1.00 -64 -32 -32 -32 2 polygon
 1 1.00 8 48 24 32 32 0 -8 48 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:OR3 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -13957,6 +17211,14 @@ begingate
 1 1.00 -64 -48 -34 -48 2 polygon
 1 1.00 8 -64 40 -40 48 0 -8 -64 spline
 1 1.00 8 64 40 40 48 0 -8 64 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:OR4 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5) {/Times-Roman cf} 2 4 0 1.00 -244 -166 infolabel
 endgate
 } def
 
@@ -13976,6 +17238,18 @@ begingate
 1 1.00 -64 -32 -30 -32 2 polygon
 1 1.00 -64 -64 -36 -64 2 polygon
 1 1.00 8 64 32 48 48 0 -8 64 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(5) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(6) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(8) {/Times-Roman cf} 2 7 0 1.00 -64 -64 pinlabel
+(9) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:OR8 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7 8=%p8 9=%p9) {/Times-Roman cf} 2 4 0 1.00 -244 -182 infolabel
 endgate
 } def
 
@@ -13991,6 +17265,13 @@ begingate
 1 1.00 -64 -32 -32 -32 2 polygon
 1 1.00 8 48 24 32 32 0 -8 48 spline
 1 1.00 40 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NOR3 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -14007,6 +17288,14 @@ begingate
 1 1.00 56 0 8 0.00 360.00 xcarc
 1 1.00 8 -64 40 -40 48 0 -8 -64 spline
 1 1.00 8 64 40 40 48 0 -8 64 spline
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NOR4 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5) {/Times-Roman cf} 2 4 0 1.00 -244 -166 infolabel
 endgate
 } def
 
@@ -14027,6 +17316,18 @@ begingate
 1 1.00 -64 -32 -30 -32 2 polygon
 1 1.00 -64 -64 -36 -64 2 polygon
 1 1.00 56 0 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 48 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 16 pinlabel
+(4) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(5) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(6) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -48 pinlabel
+(8) {/Times-Roman cf} 2 7 0 1.00 -64 -64 pinlabel
+(9) {/Times-Roman cf} 2 4 0 1.00 80 0 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:NOR8 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7 8=%p8 9=%p9) {/Times-Roman cf} 2 4 0 1.00 -244 -182 infolabel
 endgate
 } def
 
@@ -14045,6 +17346,15 @@ begingate
 (Q) {ol} {/Times-Roman cf} 3 7 0 0.65 24 -16 label
 (T) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (Q) {/Times-Roman cf} 2 7 0 0.65 24 32 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:TPOS 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14064,6 +17374,15 @@ begingate
 (T) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (Q) {/Times-Roman cf} 2 7 0 0.65 24 32 label
 1 1.00 -40 -16 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:TNEG 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14082,6 +17401,15 @@ begingate
 (Q) {ol} {/Times-Roman cf} 3 7 0 0.65 24 -16 label
 (D) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (Q) {/Times-Roman cf} 2 7 0 0.65 24 32 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:DPOS 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14101,6 +17429,15 @@ begingate
 (D) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (Q) {/Times-Roman cf} 2 7 0 0.65 24 32 label
 1 1.00 -40 -16 8 0.00 360.00 xcarc
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -16 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:DNEG 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14122,6 +17459,16 @@ begingate
 1 1.00 -40 0 8 0.00 360.00 xcarc
 1 1.00 -64 -32 -32 -32 2 polygon
 (D) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:GDNEG 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14142,6 +17489,16 @@ begingate
 1 1.00 -64 -32 -32 -32 2 polygon
 (D) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 1 1.00 -64 32 -32 32 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -16 pinlabel
+(5) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(6) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+(7) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:GDPOS 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14163,6 +17520,16 @@ begingate
 1 1.00 -64 -32 -32 -32 2 polygon
 (J) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (K) {/Times-Roman cf} 2 4 0 0.65 -24 -32 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 64 -32 pinlabel
+(6) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(7) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:JKNEG 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14183,6 +17550,16 @@ begingate
 (J) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (K) {/Times-Roman cf} 2 4 0 0.65 -24 -32 label
 1 1.00 -32 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 0 pinlabel
+(3) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(5) {/Times-Roman cf} 2 4 0 1.00 64 -32 pinlabel
+(6) {/Times-Roman cf} 2 9 0 1.00 0 80 pinlabel
+(7) {/Times-Roman cf} 2 13 0 1.00 0 -80 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:JKPOS 1=%p1 2=%p2 3=%p3 4=%p4 5=%p5 6=%p6 7=%p7) {/Times-Roman cf} 2 4 0 1.00 -244 -198 infolabel
 endgate
 } def
 
@@ -14197,6 +17574,13 @@ begingate
 1 1.00 -64 -32 -32 -32 2 polygon
 (D) {/Times-Roman cf} 2 4 0 0.65 -24 32 label
 (L) {/Times-Roman cf} 2 4 0 0.65 -24 -32 label
+1.000 0.000 0.000 scb
+(1) {/Times-Roman cf} 2 7 0 1.00 -64 32 pinlabel
+(2) {/Times-Roman cf} 2 7 0 1.00 -64 -32 pinlabel
+(3) {/Times-Roman cf} 2 4 0 1.00 64 32 pinlabel
+(4) {/Times-Roman cf} 2 4 0 1.00 64 -32 pinlabel
+0.180 0.545 0.341 scb
+(chipmunk:LATCH 1=%p1 2=%p2 3=%p3 4=%p4) {/Times-Roman cf} 2 4 0 1.00 -244 -150 infolabel
 endgate
 } def
 
@@ -17431,7 +20815,7 @@ static char * a_xpm[] = {
 "     ..      ..     ",
 "       ......       ",
 "                    "};
-GIF89a  ò  ÿÿÿ   ¾Âÿ  ÿy•ÿ         !ù     ,       ;ºÜ0ÊUpXè8^C(pÞ"i*(ÚYk»¨&!0ôŠÃúþö3ðWêå€G£¹Tþ†$ŠT2Ä$  ;/* XPM */
+GIF89a  ô       .  %%%---:::[[[Ã  ï  ÿ  ………´´´½½½åååïïïúúúÿÿÿ                                          !ù    ,       f  ŽdižhœCà§[¶H‚p0ë ŠàÍxð|‰ "Ñ##GÀO9Ô="ÐÍ†#^±ÇÖ+ö7UesJôÄºÞë"Ïa(¬}<Á¢qVõ}(Mw%‚w‰’“)! ;GIF89a  ò  ÿÿÿ   ¾Âÿ  ÿy•ÿ         !ù     ,       ;ºÜ0ÊUpXè8^C(pÞ"i*(ÚYk»¨&!0ôŠÃúþö3ðWêå€G£¹Tþ†$ŠT2Ä$  ;/* XPM */
 static char * b_xpm[] = {
 "20 20 5 1",
 " 	c #FFFFFFFFFFFF",
@@ -18847,6 +22231,124 @@ endgate
 <</@part (2) (lindex {1 2 3 4} 1) pop >> /quadparts::quador libinst
 <</@part (3) (lindex {1 2 3 4} 2) pop >> /quadparts::quador libinst
 <</@part (4) (lindex {1 2 3 4} 3) pop >> /quadparts::quador libinst
+
+% EndLib
+%! PostScript set of library objects for XCircuit
+%  Version: 3.2
+%  Library name is: scope
+%  Author: R. Timothy Edwards <tim@opencircuitdesign.com>
+%
+
+% The parts of an oscilloscope.  See lib/tcl/scope.tcl.
+
+% XCircuitLib library objects
+/SCOPETRACE {
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [expr {@_levels != 0}])
+pop /@net (net) /@scale (auto) /@unit (auto) /@offset (0) /@_levels (0)
+/@_text () (xcircuit::scaletext {@scale} {@unit}) pop
+/@action (xcircuit::traceclick %h %x %y) >> begingate
+1 1.00 -8 0 0 0 2 polygon
+1 1.00 -16 64 -16 0 2 polygon
+1 1.00 -20 0 -12 0 2 polygon
+1 1.00 -20 64 -12 64 2 polygon
+p_color scb
+241 1.00 -16 32 7 0.00 360.00 xcarc
+sce
+1 1.00 -16 32 7 0.00 360.00 xcarc
+mark @net {/Times-Roman cf} ctmk 7 0 1.00 -26 12 label
+mark @_text {/Times-Roman cf} ctmk 7 0 0.65 -26 48 label
+0.180 0.545 0.341 scb
+mark @offset (offset=) {CR} @unit (unit=) {CR} @scale (scale=) {CR} @net (net=) {CR} (scope:trace)
+{/Times-Roman cf} ctmk 12 0 1.00 -100 -80 infolabel
+endgate
+} def
+
+/SCOPETIME {
+<< /@time (1m) >> begingate
+1 1.00 0 0 64 0 2 polygon
+1 1.00 0 -4 0 4 2 polygon
+1 1.00 64 -4 64 4 2 polygon
+mark (s) @time {/Times-Roman cf} ctmk 13 0 0.80 32 -8 label
+0.180 0.545 0.341 scb
+mark @time (time=) {CR} (scope:time) {/Times-Roman cf} ctmk 12 0 1.00
+-20 -70 infolabel
+endgate
+} def
+
+/SCOPETRIGGER {
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [expr {@state && @_active}])
+pop /@state (1) /@_active (1) /@_status () /@mode (continuous)
+(lindex {continuous single triggered {single triggered} {on reset}} 0) pop
+/@net () /@level (2.5) /@edge (rising) (lindex {rising falling} 0) pop
+/@_when () (xcircuit::triggertext {@mode} {@net} {@level} {@edge} {@_status})
+pop
+/@action (xcircuit::scopetrigger %h %x %y) >> begingate
+0 1.00 -20 -20 -20 20 116 20 116 -20 4 polygon
+p_color scb
+241 1.00 0 0 10 0.00 360.00 xcarc
+sce
+1 1.00 0 0 10 0.00 360.00 xcarc
+(Trigger) {/Times-Roman cf} 2 4 0 0.80 18 0 label
+mark @_when {CR} @mode {/Times-Roman cf} ctmk 12 0 0.65 -20 -28 label
+0.180 0.545 0.341 scb
+mark @edge (edge=) {CR} @level (level=) {CR} @net (net=) {CR} @mode (mode=)
+{CR} @state (state=) {CR} (scope:trigger)
+{/Times-Roman cf} ctmk 12 0 1.00 -20 -90 infolabel
+endgate
+} def
+
+/SCOPEBARS {
+<</p_color {0.000 0.000 0.000 }
+(xcircuit::light [expr {@_count != 0}])
+pop /@type (Time) /@_count (0) /@action (xcircuit::scopebars %h) >> begingate
+0 1.00 -20 -20 -20 20 112 20 112 -20 4 polygon
+p_color scb
+241 1.00 0 0 10 0.00 360.00 xcarc
+sce
+1 1.00 0 0 10 0.00 360.00 xcarc
+mark @_count ( ) @type {/Times-Roman cf} ctmk 4 0 0.80 18 0 label
+0.180 0.545 0.341 scb
+mark @type (type=) {CR} (scope:bars) {/Times-Roman cf}
+ctmk 12 0 1.00 -20 -50 infolabel
+endgate
+} def
+
+/SCOPEBAR {
+<< /p_yps -448 /@name (A) /@action (xcircuit::scopedrag %h) >> begingate
+3 1.00 0 0 0 p_yps 2 polygon
+248 1.00 0 0 -8 12 8 12 3 polygon
+mark @name {/Times-Roman cf} ctmk 1 0 0.80 0 16 label
+0.180 0.545 0.341 scb
+mark @name (name=) {CR} (scope:bar) {/Times-Roman cf} ctmk 12 0 1.00
+40 60 infolabel
+endgate
+} def
+
+/SCOPELEVEL {
+<< /p_xps -640 /@name (1) /@net () /@_value () /@action (xcircuit::scopedrag %h)
+>> begingate
+3 1.00 0 0 p_xps 0 2 polygon
+248 1.00 0 0 12 8 12 -8 3 polygon
+mark @_value ( ) @name {/Times-Roman cf} ctmk 4 0 0.80 18 0 label
+0.180 0.545 0.341 scb
+mark @net (net=) {CR} @name (name=) {CR} (scope:level) {/Times-Roman cf}
+ctmk 12 0 1.00 18 -20 infolabel
+endgate
+} def
+
+/SCOPEROW {
+<< /@_name () /@_a () /@_b () /@_difference () >> begingate
+mark @_name {/Times-Roman cf} ctmk 4 0 0.80 0 0 label
+mark @_a {/Times-Roman cf} ctmk 4 0 0.80 130 0 label
+mark @_b {/Times-Roman cf} ctmk 4 0 0.80 270 0 label
+mark @_difference {/Times-Roman cf} ctmk 4 0 0.80 410 0 label
+0.180 0.545 0.341 scb
+(scope:row) {/Times-Roman cf} 2 12 0 1.00 -100 -20 infolabel
+endgate
+} def
+
 
 % EndLib
 %! PostScript set of library objects for XCircuit
@@ -27926,7 +31428,7 @@ endgate
 %%BeginProlog
 %
 %  PostScript prolog for output from xcircuit
-%  Version: 3.9
+%  Version: PROG_VERSION
 %
 %  Electrical circuit (and otherwise general) drawing program
 %
@@ -27935,7 +31437,7 @@ endgate
 %  MultiGiG, Inc. (2004-2012)
 %  Open Circuit Design (2012-2016)
 %
-%%BeginResource: procset XCIRCproc 3.9 1
+%%BeginResource: procset XCIRCproc PROG_VERSION 1
 %
 % supporting definitions --- these are the primary xcircuit types.
 
